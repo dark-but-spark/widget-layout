@@ -20,6 +20,20 @@ OBSERVED = {"nut_cutter": 0.29, "water": 0.21, "char_crusher": 0.12,
 REAL_SAVE = os.path.exists(save.slot_path("game-storage-new-active-slot"))
 requires_save = unittest.skipUnless(REAL_SAVE, "需要本机游戏存档（示例见 data/sample_save.json）")
 
+try:                            # 渲染相关测试需要 Pillow / matplotlib（可选依赖）
+    import PIL  # noqa: F401
+    HAS_PIL = True
+except Exception:
+    HAS_PIL = False
+try:
+    import matplotlib  # noqa: F401
+    HAS_MPL = True
+except Exception:
+    HAS_MPL = False
+requires_pil = unittest.skipUnless(HAS_PIL, "需要 pillow（pip install pillow）")
+requires_render = unittest.skipUnless(HAS_PIL and HAS_MPL,
+                                      "需要 pillow + matplotlib（pip install pillow matplotlib）")
+
 
 def _w(kind, x, y, level=100, mark=16, specials=()):
     return Placed(iid=f"{kind}@{x},{y}", kind=kind, level=level, mark=mark, x=x, y=y,
@@ -199,6 +213,7 @@ class TestPackings(unittest.TestCase):
 
 
 @requires_save
+@requires_render
 class TestRender(unittest.TestCase):
     def test_png_written(self):
         board = save.load_board()
@@ -215,6 +230,7 @@ if __name__ == "__main__":
 
 
 @requires_save
+@requires_render
 class TestPalette(unittest.TestCase):
     def test_palettes_extracted(self):
         self.assertEqual(len(defs.palettes()), 12)
@@ -268,6 +284,7 @@ class TestPromptPack(unittest.TestCase):
 
 
 @requires_save
+@requires_pil
 class TestTilePrep(unittest.TestCase):
     def test_prepare_knocks_out_background(self):
         import subprocess
@@ -326,6 +343,7 @@ class TestTilePrep(unittest.TestCase):
                     os.remove(path)
 
 
+@requires_pil
 class TestSpriteFit(unittest.TestCase):
     def test_cover_keeps_aspect_and_no_distortion(self):
         from PIL import Image
