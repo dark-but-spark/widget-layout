@@ -23,7 +23,14 @@ import os
 import sys
 import time
 
-ROOT = os.path.join(os.environ.get("APPDATA", ""), "widget-idle-save-data", "game-saves-v1")
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+try:                                    # 复用主工程的自动识别
+    from wlayout.save import save_root as _save_root, slot_path as _slot_path
+except Exception:                       # 独立运行时退化到默认路径
+    _save_root = None
+    _slot_path = None
+ROOT = _save_root() if _save_root else os.path.join(
+    os.environ.get("APPDATA", ""), "widget-idle-save-data", "game-saves-v1")
 
 # 关心的计数器（计数名 → 所属组件）
 COUNTERS = {
@@ -46,6 +53,8 @@ COUNTERS = {
 
 
 def slot_path(key: str) -> str:
+    if _slot_path:
+        return _slot_path(key)
     b = base64.urlsafe_b64encode(key.encode()).decode().rstrip("=")
     return os.path.join(ROOT, b + ".json")
 

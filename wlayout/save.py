@@ -11,9 +11,92 @@ from dataclasses import dataclass, field
 
 from . import defs
 
-SAVE_ROOT = os.path.join(os.environ.get("APPDATA", ""), "widget-idle-save-data", "game-saves-v1")
 SAMPLE_SAVE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                            "data", "sample_save.json")
+
+# 存档目录候选：目录名 × 各平台位置（含 Steam Proton 前缀）
+SAVE_DIR_NAMES = ("widget-idle-save-data", "widget-idle", "Widget Idle", "widget_idle")
+SLOT_MARKERS = ("game-saves-v1",)
+_ROOT_CACHE: list = [None]
+
+
+def _candidate_dirs() -> list[str]:
+    """所有可能存放存档的目录（按优先级）"""
+    out: list[str] = []
+    env = os.environ.get("WIDGET_IDLE_SAVE_DIR") or ""
+    if env:
+        out.append(env)
+    roots = []
+    for k in ("APPDATA", "LOCALAPPDATA", "USERPROFILE", "HOME"):
+        v = os.environ.get(k)
+        if v:
+            roots += [v, os.path.join(v, "AppData", "Roaming") if k != "APPDATA" else v]
+    roots += [os.path.expanduser("~/.config"), os.path.expanduser("~/Library/Application Support")]
+    # Linux/Proton：Steam 前缀里也有同一套 AppData
+    for steam in (os.path.expanduser(p) for p in
+                  ("~/.steam/steam", "~/.local/share/Steam", "~/.var/app/com.valvesoftware.Steam/.local/share/Steam")):
+        comp = os.path.join(steam, "steamapps", "compatdata")
+        if os.path.isdir(comp):
+            try:
+                for appid in os.listdir(comp)[:50]:
+                    pfx = os.path.join(comp, appid, "pfx", "drive_c", "users")
+                    if not os.path.isdir(pfx):
+                        continue
+                    for user in os.listdir(pfx):
+                        roots += [os.path.join(pfx, user, "AppData", "Roaming"),
+                                  os.path.join(pfx, user, "AppData", "Local")]
+            except OSError:
+                pass
+    roots += [os.getcwd()]
+    for r in dict.fromkeys(roots):
+        for name in SAVE_DIR_NAMES:
+            out.append(os.path.join(r, name))
+            out.append(os.path.join(r, name, "game-saves-v1"))
+    return list(dict.fromkeys(out))
+
+
+def save_root(verbose: bool = False) -> str:
+    """
+    自动识别存档目录：找有 `game-storage-new-active-slot` 且最新的那个。
+
+    优先级：
+      1) 环境变量 WIDGET_IDLE_SAVE_DIR
+      2) APPDATA / LOCALAPPDATA / USERPROFILE / HOME / macOS / wine 前缀 …
+      3) 当前工作目录
+    多个候选同时存在时，取 `slot-1` 修改时间最新的。
+    """
+    if _ROOT_CACHE[0]:
+        return _ROOT_CACHE[0]
+    hits = []
+    for d in _candidate_dirs():
+        marker = os.path.join(d, _enc("game-storage-new-active-slot"))
+        if os.path.exists(marker):
+            newest = 0.0
+            try:
+                for f in os.listdir(d):
+                    if f.endswith(".json"):
+                        newest = max(newest, os.path.getmtime(os.path.join(d, f)))
+            except OSError:
+                pass
+            hits.append((newest, d))
+    if hits:
+        hits.sort(reverse=True)
+        _ROOT_CACHE[0] = hits[0][1]
+        if verbose and len(hits) > 1:
+            import sys as _sys
+            print(f"[存档] 找到 {len(hits)} 处，选用最新的：{hits[0][1]}", file=_sys.stderr)
+        return _ROOT_CACHE[0]
+    _ROOT_CACHE[0] = _candidate_dirs()[0] if _candidate_dirs() else ""
+    return _ROOT_CACHE[0]
+
+
+def reset_save_root(path: str | None = None) -> None:
+    """测试/手动指定用"""
+    _ROOT_CACHE[0] = path
+
+
+def _enc(key: str) -> str:
+    return base64.urlsafe_b64encode(key.encode()).decode().rstrip("=") + ".json"
 
 
 @dataclass
@@ -87,8 +170,7 @@ class Board:
 
 
 def slot_path(key: str) -> str:
-    b = base64.urlsafe_b64encode(key.encode()).decode().rstrip("=")
-    return os.path.join(SAVE_ROOT, b + ".json")
+    return os.path.join(save_root(), _enc(key))
 
 
 def load_state(path: str | None = None) -> dict:

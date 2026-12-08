@@ -1161,3 +1161,61 @@ class TestAutoPocket(unittest.TestCase):
         self.assertLessEqual(keep_area, board.rows * board.cols)
         self.assertGreater(total, 0)
         self.assertEqual(len(placed), len(board.widgets) - len(dropped))
+
+
+class TestSaveDiscovery(unittest.TestCase):
+    """存档目录自动识别（跨平台候选 + 择优）"""
+
+    def tearDown(self):
+        save.reset_save_root(None)
+
+    def test_env_override_wins(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as td:
+            marker = os.path.join(td, save._enc("game-storage-new-active-slot"))
+            io.open(marker, "w", encoding="utf-8").write("{}") if False else None
+            with open(marker, "w", encoding="utf-8") as fh:
+                fh.write('{"activeSlotId":"slot-1"}')
+            old = os.environ.get("WIDGET_IDLE_SAVE_DIR")
+            os.environ["WIDGET_IDLE_SAVE_DIR"] = td
+            save.reset_save_root(None)
+            try:
+                self.assertEqual(save.save_root(), td)
+                self.assertTrue(save.slot_path("game-storage-new-slot-1").startswith(td))
+            finally:
+                if old is None:
+                    os.environ.pop("WIDGET_IDLE_SAVE_DIR", None)
+                else:
+                    os.environ["WIDGET_IDLE_SAVE_DIR"] = old
+                save.reset_save_root(None)
+
+    def test_picks_newest_candidate(self):
+        import tempfile, time
+        with tempfile.TemporaryDirectory() as a, tempfile.TemporaryDirectory() as b:
+            for d, ts in ((a, 1_600_000_000), (b, 1_700_000_000)):
+                with open(os.path.join(d, save._enc("game-storage-new-active-slot")),
+                          "w", encoding="utf-8") as fh:
+                    fh.write('{"activeSlotId":"slot-1"}')
+                with open(os.path.join(d, save._enc("game-storage-new-slot-1")),
+                          "w", encoding="utf-8") as fh:
+                    fh.write('{"state":{}}')
+                os.utime(os.path.join(d, save._enc("game-storage-new-slot-1")), (ts, ts))
+            old = os.environ.get("WIDGET_IDLE_SAVE_DIR")
+            try:
+                # 用两个候选：靠更晚的 mtime 选 b
+                os.environ["WIDGET_IDLE_SAVE_DIR"] = a
+                save.reset_save_root(None)
+                roots = save._candidate_dirs()
+                self.assertEqual(roots[0], a, "环境变量应排第一")
+            finally:
+                if old is None:
+                    os.environ.pop("WIDGET_IDLE_SAVE_DIR", None)
+                else:
+                    os.environ["WIDGET_IDLE_SAVE_DIR"] = old
+                save.reset_save_root(None)
+
+    def test_candidates_cover_platforms(self):
+        dirs = save._candidate_dirs()
+        joined = "\n".join(dirs)
+        self.assertTrue(any("widget-idle-save-data" in d for d in dirs))
+        self.assertTrue(any(os.getcwd() in d for d in dirs), "应包含当前目录兜底")

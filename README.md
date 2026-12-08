@@ -18,7 +18,23 @@ python -m wlayout.cli render --out out/board.png
 python tools/make_report.py
 ```
 
-存档自动从 `%APPDATA%\widget-idle-save-data\game-saves-v1` 读取（文件名是 base64url 的 key）。
+### 存档位置：自动识别
+
+```bash
+python -m wlayout.cli whereis      # 看识别到哪个目录、还有哪些候选
+```
+
+识别顺序（多个候选同时存在时取 `slot-1` **修改时间最新**的）：
+
+1. 环境变量 `WIDGET_IDLE_SAVE_DIR`（手动指定目录）
+2. `%APPDATA%` / `%LOCALAPPDATA%` / `%USERPROFILE%\AppData\Roaming`
+3. `~/.config`、`~/Library/Application Support`（macOS）
+4. **Steam Proton 前缀**：`…/steamapps/compatdata/*/pfx/drive_c/users/*/AppData/{Roaming,Local}`
+5. 当前工作目录
+
+目录名候选：`widget-idle-save-data` / `widget-idle` / `Widget Idle` / `widget_idle`，
+兼容 `game-saves-v1` 子目录与外层目录两种布局。都找不到就回落到 `data/sample_save.json`。
+文件名是 base64url 编码的 key（`game-storage-new-slot-1.json` 就是槽位 1）。
 
 ## 命令
 

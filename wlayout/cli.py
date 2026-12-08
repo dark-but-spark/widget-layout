@@ -14,6 +14,7 @@ import io
 import json
 import os
 import sys
+import time
 
 from . import (active as active_mod, ascension as asc_mod, defs, history as hist_mod,
                interaction as it_mod,
@@ -761,6 +762,30 @@ def cmd_usage(args) -> int:
              "window_share": share, "counters": rows}, ensure_ascii=False, indent=1))
         print("")
         print("已写入 " + args.json)
+    return 0
+
+
+def cmd_whereis(args) -> int:
+    """自动识别的存档位置 + 候选列表"""
+    root = save.save_root(verbose=True)
+    print(f"使用中的存档目录：{root or '（未找到）'}")
+    if root and os.path.isdir(root):
+        files = [f for f in os.listdir(root) if f.endswith(".json")]
+        files.sort(key=lambda f: -os.path.getmtime(os.path.join(root, f)))
+        print(f"  {len(files)} 个文件，最新：")
+        for f in files[:args.top]:
+            p = os.path.join(root, f)
+            print(f"    {time.strftime('%m-%d %H:%M', time.localtime(os.path.getmtime(p)))}"
+                  f"  {os.path.getsize(p) / 1024:8.1f} KB  {f[:48]}")
+    else:
+        print(f"  没找到；没装游戏时会回落到示例存档 data/sample_save.json")
+    print("")
+    print("候选目录（按优先级）：")
+    for d in save._candidate_dirs()[:12]:
+        mark = "✓" if d == root else " "
+        print(f"  {mark} {d}")
+    print("")
+    print("覆盖方式：环境变量 WIDGET_IDLE_SAVE_DIR=<目录>，或 CLI 的 --save <文件>")
     return 0
 
 
@@ -1526,6 +1551,10 @@ def main(argv=None) -> int:
     us.add_argument("--lifetime", action="store_true")
     us.add_argument("--json")
     us.set_defaults(func=cmd_usage)
+
+    wi = sub.add_parser("whereis", help="自动识别存档位置（含跨平台/Proton 候选）")
+    wi.add_argument("--top", type=int, default=6)
+    wi.set_defaults(func=cmd_whereis)
 
     ins = sub.add_parser("inspect", help="盘点存档里还能解析出什么")
     ins.add_argument("--save")

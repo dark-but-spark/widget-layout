@@ -1,7 +1,14 @@
 # 存档字段 → 解析器 → 建模阶段（映射表）
 
-存档位置：`%APPDATA%\widget-idle-save-data\game-saves-v1\`
-（文件名是 base64url(key)，`game-storage-new-slot-1.json` 就是当前槽位，明文 JSON）
+存档位置：自动识别（`python -m wlayout.cli whereis` 查看）。
+
+候选顺序：`WIDGET_IDLE_SAVE_DIR` 环境变量 → `%APPDATA%` / `%LOCALAPPDATA%` /
+`%USERPROFILE%\AppData\Roaming` → `~/.config` / `~/Library/Application Support` →
+Steam Proton 前缀 → 当前目录；目录名兼容 `widget-idle-save-data` / `widget-idle`，
+多个候选取 `slot-1` 最新修改的那个，找不到则回落到 `data/sample_save.json`。
+
+文件名是 base64url(key)：`game-storage-new-active-slot` 指向当前槽位，
+`game-storage-new-slot-1.json` 就是该槽位存档（明文 JSON）。
 
 ## 0. 一条命令看全部接入情况
 
