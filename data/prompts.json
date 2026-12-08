@@ -1,0 +1,170 @@
+{
+ "style": {
+  "common_en": "soft pastel 3D illustration, matte clay-and-paper material, gentle ambient occlusion, three-quarter isometric view, single object centered on a plain warm-white rounded-square card, generous empty padding, soft contact shadow, muted sakura colour palette (dusty rose, warm cream, pale mint, soft charcoal accents), clean rounded shapes, toy-like proportions, product-shot lighting",
+  "negative_en": "text, letters, numbers, logo, watermark, signature, photorealistic, harsh shadows, dark background, busy background, clutter, extra objects, blurry, low contrast, deformed",
+  "palette": "sakura",
+  "notes_zh": "统一风格：柔和粉彩、哑光、圆角卡片、单一主体居中、四角留白。所有图都按此风格生成，保证放到棋盘上颜色一致。"
+ },
+ "widgets": [
+  {
+   "kind": "nut_cutter",
+   "name": "Product Cutter",
+   "cn": "冲压",
+   "size": "1x1",
+   "aspect": "1:1",
+   "subject_en": "a tiny tabletop die-cut press with a bright steel lever, a nut-shell half resting on its cutting bed, two small neat product cubes already stamped out beside it",
+   "subject_zh": "一台小小的台式冲压机：亮钢色压杆、砧床上放着半颗坚果壳，旁边已经压出两块整齐的小产品方块",
+   "notes": "点击就是“压下去”，所以画面要有压杆落下的动势感。"
+  },
+  {
+   "kind": "clock",
+   "name": "Clock",
+   "cn": "时钟",
+   "size": "1x1",
+   "aspect": "1:1",
+   "subject_en": "a friendly round desk clock with a cream face, slim rose-gold second hand mid-tick, tiny gears visible through a small window",
+   "subject_zh": "一只圆润友好的台式座钟：奶油色表盘、玫瑰金秒针正走到一半、小窗口里露出齿轮",
+   "notes": "秒针停在“刚要动”的位置，暗示时间在推进。"
+  },
+  {
+   "kind": "char_crusher",
+   "name": "Char Crusher",
+   "cn": "粉碎机",
+   "size": "1x2",
+   "aspect": "1:2",
+   "subject_en": "a tall vertical grinding mill with two ribbed steel rollers, a hopper on top spilling tiny rounded character blocks, small sparks and dust puffs at the rollers",
+   "subject_zh": "一台竖高的研磨机：顶部料斗倒出小小的圆角字符块，两枚带纹路的钢辊在下面对碾，辊缝处有细小火星与粉尘",
+   "notes": "画幅是竖的，构图从上往下：料斗 → 辊子 → 出料口。"
+  },
+  {
+   "kind": "jukebox",
+   "name": "Music Box",
+   "cn": "音乐盒",
+   "size": "1x2",
+   "aspect": "1:2",
+   "subject_en": "a compact record player with a spinning vinyl disc, a slim tonearm resting on the groove, and a soft speaker grille beneath, tiny musical notes floating out",
+   "subject_zh": "一台小巧的黑胶唱机：唱片正在旋转、纤细唱臂搭在纹路上、下方是柔软的扬声器格栅，飘出几个小音符",
+   "notes": "竖向构图：唱片在上、格栅在下。"
+  },
+  {
+   "kind": "thermal_slider",
+   "name": "Thermal Slider",
+   "cn": "滑杆",
+   "size": "2x1",
+   "aspect": "2:1",
+   "subject_en": "a horizontal slider with a brass thumb knob pushed to the right, a glowing amber-red heating bar underneath, small heat-shimmer waves rising from the surface",
+   "subject_zh": "一支横向滑杆：黄铜滑块推到右侧，下方加热条发出琥珀红的光，表面浮起细小的热浪",
+   "notes": "横向构图，重心偏右（滑块被推到底）。"
+  },
+  {
+   "kind": "water",
+   "name": "Aquarium",
+   "cn": "水族箱",
+   "size": "1x2",
+   "aspect": "1:2",
+   "subject_en": "a small glass aquarium tank with pale blue water, a tiny nautilus shell floating at mid-height, a few soft bubbles, a thin heater coil visible inside",
+   "subject_zh": "一只小玻璃水族箱：淡蓝色水中悬着一枚小小的鹦鹉螺壳，几颗气泡，内壁挂着一根细加热管",
+   "notes": "竖向构图；水里要有“正在被加热”的暗示（细小白汽泡）。"
+  },
+  {
+   "kind": "pomodoro",
+   "name": "Pomodoro Machine",
+   "cn": "番茄钟",
+   "size": "2x2",
+   "aspect": "1:1",
+   "subject_en": "a chunky tomato-red kitchen timer with a big twist dial and a small window showing a soft glow, a tiny tomato emblem on the front",
+   "subject_zh": "一只圆胖的番茄红厨房计时器：大旋钮、小窗口里透着柔光、正面有一枚小小番茄徽记",
+   "notes": "最大的一格里，主体要够饱满。"
+  },
+  {
+   "kind": "clipboard",
+   "name": "Photocopier",
+   "cn": "复印",
+   "size": "2x2",
+   "aspect": "1:1",
+   "subject_en": "a small office photocopier with its lid slightly open, a sheet of paper sliding out of the tray, a thin glowing scan bar moving under the glass",
+   "subject_zh": "一台小型复印机：盖子半开、纸盘里正滑出一张纸、玻璃下方有一道细长的发光扫描条",
+   "notes": "要有“正在复印”的动态：纸刚出来。"
+  },
+  {
+   "kind": "load",
+   "name": "Load Monitor",
+   "cn": "负载",
+   "size": "2x1",
+   "aspect": "2:1",
+   "subject_en": "a compact desktop gauge panel with an analog needle near the top of the scale, a small CPU chip icon beside it, three tiny LED strips glowing softly",
+   "subject_zh": "一块小型台面仪表盘：指针接近刻度顶端，旁边一枚小 CPU 芯片图标，三条微微发光的 LED 条",
+   "notes": "横向构图；指针要接近红区但不进红区。"
+  },
+  {
+   "kind": "dino",
+   "name": "Bubbles MK-I",
+   "cn": "恐龙",
+   "size": "3x1",
+   "aspect": "3:1",
+   "subject_en": "a long low workbench carrying a friendly scrap-built dinosaur robot made of recycled parts, a small conveyor belt feeding it bolts, a few soap bubbles drifting around",
+   "subject_zh": "一条矮长的工作台：上面是一台用废料拼起来的友善小恐龙机器人，旁边小传送带送来螺栓，几颗肥皂泡飘着",
+   "notes": "3:1 很长，构图横向铺开：左传送带 → 中间机器人 → 右边气泡。"
+  },
+  {
+   "kind": "screen_time",
+   "name": "Entropy Lamp",
+   "cn": "熵灯",
+   "size": "1x1",
+   "aspect": "1:1",
+   "subject_en": "a small lava lamp with warm orange blobs slowly rising inside, a soft glow at the base, a rounded cork cap",
+   "subject_zh": "一盏小小的熔岩灯：暖橙色团块正缓缓上浮，底座透出柔光，顶部是圆润的软木盖",
+   "notes": "发光主体，注意别过曝。"
+  },
+  {
+   "kind": "weather",
+   "name": "Weather Station",
+   "cn": "天气",
+   "size": "1x1",
+   "aspect": "1:1",
+   "subject_en": "a tiny rooftop weather station: a cup anemometer on a slim mast, a small weather vane, one puffy cloud and a tiny sun behind it",
+   "subject_zh": "一座迷你屋顶气象站：细杆上的风杯风速计、一枚小风向标，后面一朵蓬松的云和一枚小太阳",
+   "notes": ""
+  },
+  {
+   "kind": "loading_bar",
+   "name": "Loading Bar",
+   "cn": "进度条",
+   "size": "2x1",
+   "aspect": "2:1",
+   "subject_en": "a physical progress bar device: a long rounded slot filled about two-thirds with soft mint light, small segment ticks along the edge, a tiny impatient spinner at the right end",
+   "subject_zh": "一台实体进度条装置：长圆角凹槽里填了约三分之二的薄荷色光，边缘有分段刻度，右端一枚小小的“还在转”的指示环",
+   "notes": "横向；不要出现百分比数字。"
+  },
+  {
+   "kind": "warp_machine",
+   "name": "The Machine",
+   "cn": "织机",
+   "size": "2x1",
+   "aspect": "2:1",
+   "subject_en": "a mysterious brass slot machine with two softly glowing eye-like dials, a small crank on the side, faint violet warp light leaking from the seams",
+   "subject_zh": "一台神秘的黄铜老虎机：两枚柔光的“眼睛”刻度盘、侧面一个小摇柄、接缝处漏出淡紫色幻境光",
+   "notes": "幻境系，冷紫光 + 黄铜，和常规组件区分开。"
+  },
+  {
+   "kind": "warp_augur",
+   "name": "The Augur",
+   "cn": "占侯仪",
+   "size": "1x1",
+   "aspect": "1:1",
+   "subject_en": "a floating crystal pendulum reading omens: a faceted violet crystal hanging from a thin brass ring, six tiny omen symbols arranged in a circle around it, soft glow",
+   "subject_zh": "一枚悬浮的水晶摆锤：多面紫晶吊在细黄铜环上，周围环绕六个小小的“预兆”符号，微微发光",
+   "notes": "符号只用抽象几何形，不要写成真实文字。"
+  },
+  {
+   "kind": "warp_salve",
+   "name": "The Salve",
+   "cn": "灵膏",
+   "size": "1x3",
+   "aspect": "1:3",
+   "subject_en": "a tall slim apothecary bottle of pale rose syrup with a glass stirrer, a drop of syrup falling from the stirrer into a tiny dish, a soft label with an abstract swirl",
+   "subject_zh": "一只细高的药剂瓶：装着淡玫瑰色糖浆、插着玻璃搅拌棒，一滴糖浆正滴进下方小碟，标签上是一个抽象漩涡",
+   "notes": "1:3 很窄很高，主体要瘦长；标签上不要写字。"
+  }
+ ]
+}
