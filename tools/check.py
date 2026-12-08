@@ -28,7 +28,7 @@ SMOKE = [
     ("participation", ["-m", "wlayout.cli", "participation"], "参与强度"),
     ("salve", ["-m", "wlayout.cli", "salve"], "灵膏"),
     ("segments", ["-m", "wlayout.cli", "segments", "--top", "0"], "段"),
-    ("inspect", ["-m", "wlayout.cli", "inspect", "--top", "3"], "achievements"),
+    ("inspect", ["-m", "wlayout.cli", "inspect", "--top", "3"], "顶层字段"),
     ("validate", ["-m", "wlayout.cli", "validate", "--days", "1"], "Spearman"),
     ("localcheck", ["-m", "wlayout.cli", "localcheck", "--cold-runs", "0"], "单步"),
     ("upgrade", ["-m", "wlayout.cli", "upgrade", "--top", "3", "--min-pct", "0"], "mark+1"),
