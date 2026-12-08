@@ -182,7 +182,9 @@ python -m wlayout.cli upgrade            # 升级 ROI 表 + 布局天花板
 
 ## 贴图渲染（用游戏里的贴图）
 
-`render` 会自动使用 `assets/tiles/<组件>.png`，没有贴图时回退到「白色圆角卡片 + 通道色图标 + 占比」
+`render` 会自动使用 `assets/tiles/<组件>.png` —— **仓库里这 16 张是 AI 生成的替代图**
+（游戏原图在加密的 `assets.pak` 里拿不到，见 `docs/ART.md`），
+没有贴图时回退到「白色圆角卡片 + 通道色图标 + 占比」
 （视觉上贴近游戏原风格）；`--no-sprites` 可强制回退样式。
 
 ### 生成贴图 → 处理 → 渲染
