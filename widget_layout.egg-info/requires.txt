@@ -1,4 +1,0 @@
-
-[render]
-matplotlib>=3.6
-pillow>=9

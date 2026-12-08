@@ -12,3 +12,9 @@ data/kappa.json
 # 本地游戏源码（提取脚本用环境变量 WIDGET_IDLE_GAME_JS 指过来）
 game.js
 Widget Idle*/
+
+# 打包产物
+*.egg-info/
+build/
+dist/
+.pytest_cache/
