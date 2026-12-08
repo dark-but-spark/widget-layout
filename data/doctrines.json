@@ -1,0 +1,168 @@
+{
+ "workshop": {
+  "id": "workshop",
+  "displayKey": "ui.shop.doctrines.workshop",
+  "descriptionKey": "ui.shop.doctrines.workshopDesc",
+  "unlockCondition": "",
+  "unlockDescriptionKey": "",
+  "baseCost": 1000.0,
+  "costMultiplier": 1.16,
+  "milestones": [
+   15,
+   35,
+   55,
+   95,
+   140,
+   180,
+   235,
+   465
+  ],
+  "perLevelType": "workshop_output",
+  "perLevelValue": 0.01,
+  "milestoneValues": [
+   2,
+   1,
+   1,
+   2,
+   1,
+   1,
+   2,
+   2
+  ],
+  "gridRowMilestoneValues": [
+   0,
+   0,
+   1,
+   1,
+   1,
+   1,
+   0,
+   0
+  ],
+  "tail": {
+   "interval": 165,
+   "outputMult": 2
+  }
+ },
+ "synergy": {
+  "id": "synergy",
+  "displayKey": "ui.shop.doctrines.synergy",
+  "descriptionKey": "ui.shop.doctrines.synergyDesc",
+  "unlockCondition": "synergy:item",
+  "unlockDescriptionKey": "ui.shop.doctrines.synergyUnlock",
+  "baseCost": 6000000.0,
+  "costMultiplier": 1.25,
+  "milestones": [
+   9,
+   36,
+   117,
+   198
+  ],
+  "perLevelType": "link_strength",
+  "perLevelValue": 0.05,
+  "milestoneValues": [
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "attunement": {
+  "id": "attunement",
+  "displayKey": "ui.shop.doctrines.attunement",
+  "descriptionKey": "ui.shop.doctrines.attunementDesc",
+  "unlockCondition": "global:warp_coins",
+  "unlockDescriptionKey": "ui.shop.doctrines.attunementUnlock",
+  "baseCost": 25000000000.0,
+  "costMultiplier": 1.25,
+  "milestones": [
+   10,
+   50,
+   100,
+   200,
+   300
+  ],
+  "perLevelType": "warp",
+  "perLevelValue": 0.01,
+  "milestoneValues": [
+   0.75,
+   1,
+   300,
+   0.33,
+   0
+  ],
+  "tail": {
+   "interval": 100
+  }
+ },
+ "flow": {
+  "id": "flow",
+  "displayKey": "ui.shop.doctrines.flow",
+  "descriptionKey": "ui.shop.doctrines.flowDesc",
+  "unlockCondition": "recovery:flow",
+  "unlockDescriptionKey": "ui.shop.doctrines.flowUnlock",
+  "baseCost": 1000.0,
+  "costMultiplier": 1.16,
+  "milestones": [
+   15,
+   35,
+   55,
+   95,
+   140,
+   180,
+   235,
+   350,
+   465
+  ],
+  "perLevelType": "crit_bonus",
+  "perLevelValue": 0.021,
+  "milestoneValues": [
+   0,
+   1.16,
+   1.16,
+   0,
+   1.16,
+   0,
+   0,
+   1.16,
+   0
+  ],
+  "mergeRetentionMilestoneValues": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0.8,
+   0,
+   0,
+   0
+  ],
+  "crowdPenaltyMilestoneValues": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   2.5,
+   0,
+   0,
+   0
+  ],
+  "tail": {
+   "interval": 165,
+   "critBonusMult": 2
+  },
+  "critBonusMilestoneValues": [
+   2,
+   0,
+   0,
+   2,
+   0,
+   0,
+   2,
+   0,
+   2
+  ]
+ }
+}

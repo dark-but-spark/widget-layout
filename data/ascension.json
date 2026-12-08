@@ -1,0 +1,651 @@
+{
+ "root": {
+  "cat": "core",
+  "file": "WORKSH~1.BAK",
+  "parents": [],
+  "max": "1",
+  "lifetime": "permanent",
+  "widgetId": null,
+  "sourceId": null
+ },
+ "head_start": {
+  "cat": "work",
+  "file": "bootstrap.ts",
+  "parents": [
+   "root"
+  ],
+  "max": null,
+  "lifetime": "permanent",
+  "widgetId": null,
+  "sourceId": null
+ },
+ "kit": {
+  "cat": "work",
+  "file": "desk_layout.json",
+  "parents": [
+   "head_start"
+  ],
+  "max": "1",
+  "lifetime": "permanent",
+  "widgetId": null,
+  "sourceId": null
+ },
+ "kit_slider": {
+  "cat": "work",
+  "file": "SLIDER~1.WID",
+  "parents": [
+   "kit_crusher"
+  ],
+  "max": "1",
+  "lifetime": "permanent",
+  "widgetId": null,
+  "sourceId": null
+ },
+ "kit_crusher": {
+  "cat": "work",
+  "file": "crusher_preset.toml",
+  "parents": [
+   "kit"
+  ],
+  "max": "1",
+  "lifetime": "permanent",
+  "widgetId": null,
+  "sourceId": null
+ },
+ "bonds": {
+  "cat": "work",
+  "file": "wiring.dxf",
+  "parents": [
+   "kit"
+  ],
+  "max": "1",
+  "lifetime": "permanent",
+  "widgetId": null,
+  "sourceId": null
+ },
+ "bonds_slider": {
+  "cat": "work",
+  "file": "slider_links.dat",
+  "parents": [
+   "kit_slider"
+  ],
+  "max": "1",
+  "lifetime": "permanent",
+  "widgetId": null,
+  "sourceId": null
+ },
+ "bonds_crusher": {
+  "cat": "work",
+  "file": "crusher_bus.h",
+  "parents": [
+   "kit_crusher"
+  ],
+  "max": "1",
+  "lifetime": "permanent",
+  "widgetId": null,
+  "sourceId": null
+ },
+ "deck": {
+  "cat": "work",
+  "file": "hifi_deck.plist",
+  "parents": [
+   "kit"
+  ],
+  "max": "1",
+  "lifetime": "permanent",
+  "widgetId": null,
+  "sourceId": null
+ },
+ "mixtape": {
+  "cat": "work",
+  "file": "mixtape.cue",
+  "parents": [
+   "deck"
+  ],
+  "max": "1",
+  "lifetime": "permanent",
+  "widgetId": null,
+  "sourceId": null
+ },
+ "event_horizons": {
+  "cat": "work",
+  "file": "event_horizons.flac",
+  "parents": [
+   "head_start"
+  ],
+  "max": "1",
+  "lifetime": "permanent",
+  "widgetId": null,
+  "sourceId": null
+ },
+ "cmyk": {
+  "cat": "work",
+  "file": "print_profile.icc",
+  "parents": [
+   "kit"
+  ],
+  "max": "1",
+  "lifetime": "permanent",
+  "widgetId": null,
+  "sourceId": null
+ },
+ "marble": {
+  "cat": "work",
+  "file": "marble.jar",
+  "parents": [
+   "water_symbiosis"
+  ],
+  "max": "1",
+  "lifetime": "permanent",
+  "widgetId": null,
+  "sourceId": null
+ },
+ "feed_dream": {
+  "cat": "work",
+  "file": "dream.m3u",
+  "parents": [
+   "bonds"
+  ],
+  "max": "1",
+  "lifetime": "permanent",
+  "widgetId": null,
+  "sourceId": null
+ },
+ "warp_echo": {
+  "cat": "warp",
+  "file": "7c1e09d4b2a3f6e8",
+  "parents": [
+   "root"
+  ],
+  "max": null,
+  "lifetime": "permanent",
+  "widgetId": null,
+  "sourceId": null
+ },
+ "warp": {
+  "cat": "warp",
+  "file": "crossing.key",
+  "parents": [
+   "warp_echo"
+  ],
+  "max": "1",
+  "lifetime": "permanent",
+  "widgetId": null,
+  "sourceId": null
+ },
+ "operator_gift": {
+  "cat": "warp",
+  "file": "gift.unsent",
+  "parents": [
+   "warp_echo"
+  ],
+  "max": "1",
+  "lifetime": "permanent",
+  "widgetId": null,
+  "sourceId": null
+ },
+ "trip_obols": {
+  "cat": "warp",
+  "file": "carry_on.tar",
+  "parents": [
+   "warp_echo"
+  ],
+  "max": "1",
+  "lifetime": "permanent",
+  "widgetId": null,
+  "sourceId": null
+ },
+ "obols": {
+  "cat": "warp",
+  "file": "obols.dat",
+  "parents": [
+   "warp"
+  ],
+  "max": "4",
+  "lifetime": "permanent",
+  "widgetId": null,
+  "sourceId": null
+ },
+ "communion": {
+  "cat": "warp",
+  "file": "9f2c4a1e.tmp",
+  "parents": [
+   "warp"
+  ],
+  "max": "1",
+  "lifetime": "permanent",
+  "widgetId": null,
+  "sourceId": null
+ },
+ "pocket": {
+  "cat": "warp",
+  "file": "pocket.zip",
+  "parents": [
+   "warp"
+  ],
+  "max": "1",
+  "lifetime": "permanent",
+  "widgetId": null,
+  "sourceId": null
+ },
+ "covenant": {
+  "cat": "warp",
+  "file": "covenant.pem",
+  "parents": [
+   "communion"
+  ],
+  "max": "2",
+  "lifetime": "permanent",
+  "widgetId": null,
+  "sourceId": null
+ },
+ "feed_mystery": {
+  "cat": "warp",
+  "file": "cipher.mid.gpg",
+  "parents": [
+   "pocket"
+  ],
+  "max": "1",
+  "lifetime": "permanent",
+  "widgetId": null,
+  "sourceId": null
+ },
+ "luck": {
+  "cat": "coupon",
+  "file": "rng_seed.bin",
+  "parents": [
+   "root"
+  ],
+  "max": null,
+  "lifetime": "permanent",
+  "widgetId": null,
+  "sourceId": null
+ },
+ "pages": {
+  "cat": "coupon",
+  "file": "extra_pages.indd",
+  "parents": [
+   "luck"
+  ],
+  "max": "3",
+  "lifetime": "permanent",
+  "widgetId": null,
+  "sourceId": null
+ },
+ "premium": {
+  "cat": "coupon",
+  "file": "premium_stock.csv",
+  "parents": [
+   "luck"
+  ],
+  "max": "4",
+  "lifetime": "permanent",
+  "widgetId": null,
+  "sourceId": null
+ },
+ "unseen": {
+  "cat": "coupon",
+  "file": "missing_prints.idx",
+  "parents": [
+   "premium"
+  ],
+  "max": "4",
+  "lifetime": "permanent",
+  "widgetId": null,
+  "sourceId": null
+ },
+ "scrap_recycle": {
+  "cat": "coupon",
+  "file": "~shred.tmp",
+  "parents": [
+   "pages"
+  ],
+  "max": "1",
+  "lifetime": "permanent",
+  "widgetId": null,
+  "sourceId": null
+ },
+ "regular": {
+  "cat": "coupon",
+  "file": "loyalty_card.vcf",
+  "parents": [
+   "luck"
+  ],
+  "max": "10",
+  "lifetime": "permanent",
+  "widgetId": null,
+  "sourceId": null
+ },
+ "mint_extra": {
+  "cat": "coupon",
+  "file": "mint_x6.patch",
+  "parents": [
+   "regular"
+  ],
+  "max": "1",
+  "lifetime": "permanent",
+  "widgetId": null,
+  "sourceId": null
+ },
+ "away": {
+  "cat": "away",
+  "file": "crontab",
+  "parents": [
+   "warp_echo"
+  ],
+  "max": "1",
+  "lifetime": "permanent",
+  "widgetId": null,
+  "sourceId": null
+ },
+ "away_day": {
+  "cat": "away",
+  "file": "hiberfil.sys",
+  "parents": [
+   "away"
+  ],
+  "max": "1",
+  "lifetime": "permanent",
+  "widgetId": null,
+  "sourceId": null
+ },
+ "away_weekend": {
+  "cat": "away",
+  "file": "weekend.ics",
+  "parents": [
+   "away_day"
+  ],
+  "max": "1",
+  "lifetime": "permanent",
+  "widgetId": null,
+  "sourceId": null
+ },
+ "away_long": {
+  "cat": "away",
+  "file": "out_of_office.eml",
+  "parents": [
+   "away_weekend"
+  ],
+  "max": "1",
+  "lifetime": "permanent",
+  "widgetId": null,
+  "sourceId": null
+ },
+ "away_holiday": {
+  "cat": "away",
+  "file": "postcard_0417.jpg",
+  "parents": [
+   "away_long"
+  ],
+  "max": "1",
+  "lifetime": "permanent",
+  "widgetId": null,
+  "sourceId": null
+ },
+ "accretion": {
+  "cat": "away",
+  "file": "accretion.log",
+  "parents": [
+   "away"
+  ],
+  "max": "5",
+  "lifetime": "permanent",
+  "widgetId": null,
+  "sourceId": null
+ },
+ "grey_relief_pipe": {
+  "cat": "away",
+  "file": "relief_valve.yaml",
+  "parents": [
+   "accretion"
+  ],
+  "max": "1",
+  "lifetime": "permanent",
+  "widgetId": null,
+  "sourceId": null
+ },
+ "grey_one_way": {
+  "cat": "away",
+  "file": "one_way.ticket",
+  "parents": [
+   "accretion"
+  ],
+  "max": "1",
+  "lifetime": "permanent",
+  "widgetId": null,
+  "sourceId": null
+ },
+ "grey_duplex": {
+  "cat": "away",
+  "file": "duplex.drv",
+  "parents": [
+   "accretion"
+  ],
+  "max": "1",
+  "lifetime": "permanent",
+  "widgetId": null,
+  "sourceId": null
+ },
+ "grey_crash_dump": {
+  "cat": "away",
+  "file": "core.4471",
+  "parents": [
+   "accretion"
+  ],
+  "max": "1",
+  "lifetime": "permanent",
+  "widgetId": null,
+  "sourceId": null
+ },
+ "skilled_hands": {
+  "cat": "machine",
+  "file": "practice.log",
+  "parents": [
+   "root"
+  ],
+  "max": null,
+  "lifetime": "permanent",
+  "widgetId": null,
+  "sourceId": null
+ },
+ "clock_time_drive": {
+  "cat": "machine",
+  "file": "time_drive.step",
+  "parents": [
+   "skilled_hands"
+  ],
+  "max": "1",
+  "lifetime": "blueprint",
+  "widgetId": "clock",
+  "sourceId": "clock_time_drive"
+ },
+ "clock_double_wind": {
+  "cat": "machine",
+  "file": "double_wind.ts",
+  "parents": [
+   "clock_time_drive"
+  ],
+  "max": "1",
+  "lifetime": "blueprint",
+  "widgetId": "clock",
+  "sourceId": "clock_double_wind"
+ },
+ "crusher_overtime": {
+  "cat": "machine",
+  "file": "super_squared.wasm",
+  "parents": [
+   "slider_combustion"
+  ],
+  "max": "1",
+  "lifetime": "blueprint",
+  "widgetId": "char_crusher",
+  "sourceId": "char_crusher_super_squared"
+ },
+ "slider_combustion": {
+  "cat": "machine",
+  "file": "combustion.dwg",
+  "parents": [
+   "skilled_hands"
+  ],
+  "max": "1",
+  "lifetime": "blueprint",
+  "widgetId": "thermal_slider",
+  "sourceId": "thermal_slider_internal_combustion"
+ },
+ "water_reef": {
+  "cat": "machine",
+  "file": "thriving_reef.gltf",
+  "parents": [
+   "copier_ink"
+  ],
+  "max": "1",
+  "lifetime": "blueprint",
+  "widgetId": "water",
+  "sourceId": "water_thriving_reef"
+ },
+ "water_symbiosis": {
+  "cat": "machine",
+  "file": "symbiosis.ipynb",
+  "parents": [
+   "water_reef",
+   "communion"
+  ],
+  "max": "1",
+  "lifetime": "blueprint",
+  "widgetId": "water",
+  "sourceId": "water_symbiosis"
+ },
+ "copier_ink": {
+  "cat": "machine",
+  "file": "homeopathic_ink.pdf",
+  "parents": [
+   "skilled_hands"
+  ],
+  "max": "1",
+  "lifetime": "blueprint",
+  "widgetId": "clipboard",
+  "sourceId": "copier_homeopathic_ink"
+ },
+ "load_bus": {
+  "cat": "machine",
+  "file": "shared_bus.vhd",
+  "parents": [
+   "crusher_overtime",
+   "bonds_crusher"
+  ],
+  "max": "1",
+  "lifetime": "blueprint",
+  "widgetId": "load",
+  "sourceId": "load_shared_bus"
+ },
+ "pomo_order": {
+  "cat": "machine",
+  "file": "standing_order.xlsx",
+  "parents": [
+   "skilled_hands"
+  ],
+  "max": "1",
+  "lifetime": "blueprint",
+  "widgetId": "pomodoro",
+  "sourceId": "pomodoro_standing_order"
+ },
+ "entropy_pressure": {
+  "cat": "machine",
+  "file": "overpressure.c",
+  "parents": [
+   "pomo_order"
+  ],
+  "max": "1",
+  "lifetime": "blueprint",
+  "widgetId": "screen_time",
+  "sourceId": "entropy_overpressure"
+ },
+ "waste_heat": {
+  "cat": "machine",
+  "file": "waste_heat.patch",
+  "parents": [
+   "entropy_pressure"
+  ],
+  "max": "1",
+  "lifetime": "blueprint",
+  "widgetId": "screen_time",
+  "sourceId": "entropy_waste_heat"
+ },
+ "agitator_water_wheel": {
+  "cat": "machine",
+  "file": "water_wheel.stl",
+  "parents": [
+   "copier_ink"
+  ],
+  "max": "1",
+  "lifetime": "permanent",
+  "widgetId": null,
+  "sourceId": null
+ },
+ "agitator_camshaft": {
+  "cat": "machine",
+  "file": "camshaft.gcode",
+  "parents": [
+   "slider_combustion"
+  ],
+  "max": "1",
+  "lifetime": "permanent",
+  "widgetId": null,
+  "sourceId": null
+ },
+ "agitator_plumb_bob": {
+  "cat": "machine",
+  "file": "plumb_bob.obj",
+  "parents": [
+   "clock_time_drive"
+  ],
+  "max": "1",
+  "lifetime": "permanent",
+  "widgetId": null,
+  "sourceId": null
+ },
+ "dino_rooftop": {
+  "cat": "machine",
+  "file": "coin_trails.rom",
+  "parents": [
+   "pomo_order"
+  ],
+  "max": "1",
+  "lifetime": "permanent",
+  "widgetId": "dino",
+  "sourceId": null
+ },
+ "rooftop_finds": {
+  "cat": "machine",
+  "file": "finds.7z",
+  "parents": [
+   "dino_rooftop"
+  ],
+  "max": "3",
+  "lifetime": "permanent",
+  "widgetId": "dino",
+  "sourceId": null
+ },
+ "feed_works": {
+  "cat": "machine",
+  "file": "works_setlist.mid",
+  "parents": [
+   "slider_combustion"
+  ],
+  "max": "1",
+  "lifetime": "permanent",
+  "widgetId": "nut_cutter",
+  "sourceId": null
+ },
+ "dino_core": {
+  "cat": "machine",
+  "file": "nine_lives.sav",
+  "parents": [
+   "dino_rooftop"
+  ],
+  "max": "1",
+  "lifetime": "blueprint",
+  "widgetId": "dino",
+  "sourceId": "dino_nine_lives"
+ }
+}

@@ -1,0 +1,1267 @@
+{
+ "nut_cutter": {
+  "name": "Product Cutter",
+  "shortName": "Cutter",
+  "description": "Clicks to cuts. Cuts to Products.",
+  "category": "manual",
+  "baseCost": 0,
+  "costMultiplier": 1.15,
+  "levelCostScale": null,
+  "ascendedBaseCost": null,
+  "baseProduction": 0,
+  "width": 1,
+  "height": 1,
+  "displayOrder": 0,
+  "specialUpgrades": [
+   {
+    "id": "nut_cutter_anywhere_cut",
+    "name": "Loose Tolerance",
+    "description": "Click anywhere on the cutter tile instead of the precise cutting line.",
+    "effectValue": 1,
+    "requiredLevel": 5,
+    "requiredMark": null,
+    "requires": null,
+    "cost": 58
+   },
+   {
+    "id": "nut_cutter_quick_return",
+    "name": "Quick Return",
+    "description": "High-tension return springs snap the clamp back and feed the next plate 25% faster.",
+    "effectValue": 1,
+    "requiredLevel": 20,
+    "requiredMark": null,
+    "requires": null,
+    "cost": 78
+   },
+   {
+    "id": "nut_cutter_global_click",
+    "name": "Pulse Gain",
+    "description": "Amplifies off-window click signals so every background click cuts straight through in a single strike instead of three.",
+    "effectValue": 1,
+    "requiredLevel": 40,
+    "requiredMark": null,
+    "requires": null,
+    "cost": 120
+   },
+   {
+    "id": "nut_cutter_uniform_tooling",
+    "name": "Hot Press",
+    "description": "One click cuts the whole sheet in a single strike. Heat makes fresh plates arrive faster.",
+    "effectValue": 1,
+    "requiredLevel": 75,
+    "requiredMark": null,
+    "requires": null,
+    "cost": 360
+   },
+   {
+    "id": "nut_cutter_synergy",
+    "name": "Cutter Synergy",
+    "description": "Each cut earns a bonus share of Production from adjacent Widgets.",
+    "effectValue": 1,
+    "requiredLevel": 1,
+    "requiredMark": 2,
+    "requires": null,
+    "cost": 660
+   },
+   {
+    "id": "nut_cutter_plate_stack",
+    "name": "Plate Stack",
+    "description": "Stacks up to 8 uncut plates while idle and cuts them all together on your next click.",
+    "effectValue": 1,
+    "requiredLevel": 1,
+    "requiredMark": 4,
+    "requires": null,
+    "cost": 160
+   },
+   {
+    "id": "nut_cutter_standardization",
+    "name": "Perfect Feed",
+    "description": "Click and hold to start a continuous feed of plates. Cut on the beat to fill the groove gauge, and right-click to choose a song, speed, or Assist Mode.",
+    "effectValue": 1,
+    "requiredLevel": 1,
+    "requiredMark": 3,
+    "requires": null,
+    "cost": 250
+   },
+   {
+    "id": "nut_cutter_production_run",
+    "name": "Production Run",
+    "description": "Building a Perfect Feed streak increases cutter output up to 8×–20× by song difficulty.",
+    "effectValue": 1,
+    "requiredLevel": 1,
+    "requiredMark": 5,
+    "requires": "nut_cutter_standardization",
+    "cost": 3000000.0
+   }
+  ]
+ },
+ "clock": {
+  "name": "Clock",
+  "shortName": null,
+  "description": "In time, you will be productive.",
+  "category": null,
+  "baseCost": 50,
+  "costMultiplier": null,
+  "levelCostScale": null,
+  "ascendedBaseCost": null,
+  "baseProduction": 0.5,
+  "width": 1,
+  "height": 1,
+  "displayOrder": null,
+  "specialUpgrades": [
+   {
+    "id": "clock_second_hand",
+    "name": "Second Hand",
+    "description": "Adds a second hand to the clock, doubling its base output.",
+    "effectValue": 2,
+    "requiredLevel": 5,
+    "requiredMark": null,
+    "requires": null,
+    "cost": 290
+   },
+   {
+    "id": "clock_minute_alignment",
+    "name": "Minute Alignment",
+    "description": "When the second and minute hands overlap, gain 60 seconds of this clock's Production.",
+    "effectValue": 1,
+    "requiredLevel": 50,
+    "requiredMark": null,
+    "requires": null,
+    "cost": 390
+   },
+   {
+    "id": "clock_hour_alignment",
+    "name": "Hour Alignment",
+    "description": "When the minute and hour hands overlap, gain 60 seconds of total board Production.",
+    "effectValue": 1,
+    "requiredLevel": 1,
+    "requiredMark": 2,
+    "requires": null,
+    "cost": 820
+   },
+   {
+    "id": "clock_overwind",
+    "name": "Overwind",
+    "description": "Borrow time to increase output, then pay the interest afterwards.",
+    "effectValue": 1,
+    "requiredLevel": 1,
+    "requiredMark": 3,
+    "requires": "clock_hour_alignment",
+    "cost": 3000.0
+   },
+   {
+    "id": "clock_perfect_hour",
+    "name": "Perfect Moment",
+    "description": "All board Production triples for 2 minutes whenever the clock strikes 12:00.",
+    "effectValue": 1,
+    "requiredLevel": 1,
+    "requiredMark": 4,
+    "requires": null,
+    "cost": 8000.0
+   },
+   {
+    "id": "clock_double_wind",
+    "name": "Double Wind",
+    "description": "Click the Clock again during an Overwind sprint to go red-hot. Regular widgets produce five times as much until the two second hands line up again. During cooldown, their output is halved.",
+    "effectValue": 1,
+    "requiredLevel": 1,
+    "requiredMark": 4,
+    "requires": "clock_overwind",
+    "cost": 8000.0
+   },
+   {
+    "id": "clock_time_drive",
+    "name": "Time Drive",
+    "description": "A Clock with this drives the widgets beside it: a Char Crusher idles faster, and a Thermal Slider and a Product Cutter work slowly on their own.",
+    "effectValue": 1,
+    "requiredLevel": 1,
+    "requiredMark": 4,
+    "requires": null,
+    "cost": 8000.0
+   }
+  ]
+ },
+ "char_crusher": {
+  "name": "Char Crusher",
+  "shortName": "Crusher",
+  "description": "You type. It grinds.",
+  "category": null,
+  "baseCost": 760,
+  "costMultiplier": null,
+  "levelCostScale": null,
+  "ascendedBaseCost": null,
+  "baseProduction": 0,
+  "width": 1,
+  "height": 2,
+  "displayOrder": null,
+  "specialUpgrades": [
+   {
+    "id": "char_crusher_crank",
+    "name": "Manual Crank",
+    "description": "Scroll over the grinding wheels to spin them up faster.",
+    "effectValue": 1,
+    "requiredLevel": 10,
+    "requiredMark": null,
+    "requires": null,
+    "cost": 4400
+   },
+   {
+    "id": "char_crusher_capacity_1",
+    "name": "Deep Hopper",
+    "description": "Expands internal character storage capacity.",
+    "effectValue": 1,
+    "requiredLevel": 40,
+    "requiredMark": null,
+    "requires": null,
+    "cost": 5900
+   },
+   {
+    "id": "char_crusher_global_typing",
+    "name": "Clean Feed",
+    "description": "Filters out signal noise from background typing, restoring off-window characters to full opacity and 100% output.",
+    "effectValue": 1,
+    "requiredLevel": 75,
+    "requiredMark": null,
+    "requires": null,
+    "cost": 8000.0
+   },
+   {
+    "id": "char_crusher_synergy",
+    "name": "Crusher Synergy",
+    "description": "Each crushed character skims bonus output from adjacent Widgets.",
+    "effectValue": 1,
+    "requiredLevel": 1,
+    "requiredMark": 2,
+    "requires": null,
+    "cost": 11000.0
+   },
+   {
+    "id": "char_crusher_keyboard_1",
+    "name": "Flywheel Keys",
+    "description": "Typing keystrokes build momentum to keep the rollers spinning.",
+    "effectValue": 1,
+    "requiredLevel": 1,
+    "requiredMark": 3,
+    "requires": null,
+    "cost": 9500
+   },
+   {
+    "id": "char_crusher_max_throughput_1",
+    "name": "Stripped Governor",
+    "description": "Raises maximum roller speed, but high RPM builds heat.",
+    "effectValue": 1,
+    "requiredLevel": 1,
+    "requiredMark": 5,
+    "requires": null,
+    "cost": 17000.0
+   },
+   {
+    "id": "char_crusher_keystrike",
+    "name": "Factory Orders",
+    "description": "Click and hold to take an order. Type its words to play a classical piece for 2× character yield.",
+    "effectValue": 1,
+    "requiredLevel": 1,
+    "requiredMark": 4,
+    "requires": null,
+    "cost": 24000.0
+   },
+   {
+    "id": "char_crusher_capacity_2",
+    "name": "Bulk Silo",
+    "description": "Massive character storage for long unattended typing sessions.",
+    "effectValue": 1,
+    "requiredLevel": 1,
+    "requiredMark": 6,
+    "requires": null,
+    "cost": 32000.0
+   },
+   {
+    "id": "char_crusher_max_throughput_2",
+    "name": "Redline Drive",
+    "description": "Pushes speed to the absolute limit. Overheats quickly if not cooled.",
+    "effectValue": 1,
+    "requiredLevel": 1,
+    "requiredMark": 7,
+    "requires": null,
+    "cost": 40000.0
+   },
+   {
+    "id": "char_crusher_industrial_cooling",
+    "name": "Exhaust Fan",
+    "description": "Mounts a fan that spins faster when hot, cutting heat buildup by up to 50% at full heat.",
+    "effectValue": 1,
+    "requiredLevel": 1,
+    "requiredMark": 8,
+    "requires": null,
+    "cost": 65000.0
+   },
+   {
+    "id": "char_crusher_super_squared",
+    "name": "Overtime Orders",
+    "description": "Extends Factory Orders to S² and S³ and adds two more pieces.",
+    "effectValue": 1,
+    "requiredLevel": 1,
+    "requiredMark": 9,
+    "requires": null,
+    "cost": 90000.0
+   }
+  ]
+ },
+ "jukebox": {
+  "name": "Music Box",
+  "shortName": null,
+  "description": "Plays productive music.",
+  "category": null,
+  "baseCost": 11200,
+  "costMultiplier": null,
+  "levelCostScale": null,
+  "ascendedBaseCost": null,
+  "baseProduction": 82,
+  "width": 1,
+  "height": 2,
+  "displayOrder": null,
+  "specialUpgrades": [
+   {
+    "id": "jukebox_hifi",
+    "name": "Hi-Fi Deck",
+    "description": "Unlocks full audio fidelity and the track control panel.",
+    "effectValue": 1,
+    "requiredLevel": 15,
+    "requiredMark": null,
+    "requires": null,
+    "cost": 87000.0
+   },
+   {
+    "id": "jukebox_deep_space",
+    "name": "Empty Spaces",
+    "description": "Adds ethereal ambient lo-fi tracks to the record collection.",
+    "effectValue": 1,
+    "requiredLevel": 50,
+    "requiredMark": null,
+    "requires": null,
+    "cost": 250000.0
+   },
+   {
+    "id": "jukebox_burned_cdr",
+    "name": "Custom Mixtape",
+    "description": "Build your Greatest Hits mix from hearted tracks and local music. Drop songs into the game to import them.",
+    "effectValue": 1,
+    "requiredLevel": 100,
+    "requiredMark": null,
+    "requires": null,
+    "cost": 500000.0
+   },
+   {
+    "id": "jukebox_advanced_playback",
+    "name": "Pitch & Cue",
+    "description": "Unlocks manual playback speed control. Scroll the mouse wheel to scratch and scrub the vinyl record.",
+    "effectValue": 1,
+    "requiredLevel": 1,
+    "requiredMark": 2,
+    "requires": null,
+    "cost": 250000.0
+   },
+   {
+    "id": "jukebox_frequency_response",
+    "name": "Well-Worn",
+    "description": "Each song wears in as it plays, up to ×1.15 on all output after 45 minutes. The bonus holds while that song is on the deck, playing or not.",
+    "effectValue": 1,
+    "requiredLevel": 1,
+    "requiredMark": 3,
+    "requires": null,
+    "cost": 250000.0
+   },
+   {
+    "id": "jukebox_binaural",
+    "name": "Future Presents",
+    "description": "Unlocks the album Future Presents.",
+    "effectValue": 1,
+    "requiredLevel": 1,
+    "requiredMark": 4,
+    "requires": null,
+    "cost": 250000.0
+   }
+  ]
+ },
+ "thermal_slider": {
+  "name": "Thermal Slider",
+  "shortName": "Slider",
+  "description": "Slide the lever, slam the walls. It does better when it's hot.",
+  "category": null,
+  "baseCost": 168000.0,
+  "costMultiplier": null,
+  "levelCostScale": null,
+  "ascendedBaseCost": null,
+  "baseProduction": 0,
+  "width": 2,
+  "height": 1,
+  "displayOrder": null,
+  "specialUpgrades": [
+   {
+    "id": "thermal_slider_global_mouse",
+    "name": "Lossless Link",
+    "description": "Eliminates signal drag on background mouse travel so the slider tracks screen movement at full speed.",
+    "effectValue": 1,
+    "requiredLevel": 5,
+    "requiredMark": null,
+    "requires": null,
+    "cost": 970000.0
+   },
+   {
+    "id": "thermal_slider_hyper_sensitive",
+    "name": "Light Bearings",
+    "description": "Increases how quickly the slider follows mouse movement.",
+    "effectValue": 1,
+    "requiredLevel": 15,
+    "requiredMark": null,
+    "requires": null,
+    "cost": 1300000.0
+   },
+   {
+    "id": "thermal_slider_residual_heat",
+    "name": "Residual Heat",
+    "description": "Friction heat radiates outward, boosting adjacent Widgets.",
+    "effectValue": 1,
+    "requiredLevel": 25,
+    "requiredMark": null,
+    "requires": null,
+    "cost": 1800000.0
+   },
+   {
+    "id": "thermal_slider_synergy",
+    "name": "Slider Synergy",
+    "description": "Each wall slam skims bonus output from adjacent Widgets.",
+    "effectValue": 1,
+    "requiredLevel": 1,
+    "requiredMark": 2,
+    "requires": null,
+    "cost": 2000000.0
+   },
+   {
+    "id": "thermal_slider_cvt",
+    "name": "CVT",
+    "description": "The faster the lever runs, the more each slam pays, up to ×2.",
+    "effectValue": 1,
+    "requiredLevel": 1,
+    "requiredMark": 3,
+    "requires": null,
+    "cost": 7700000.0
+   },
+   {
+    "id": "thermal_slider_radiant_heat",
+    "name": "Omnidirectional Heat",
+    "description": "Residual heat radiates to diagonal neighbors as well. Its boost rises to ×1.5.",
+    "effectValue": 1,
+    "requiredLevel": 1,
+    "requiredMark": 4,
+    "requires": "thermal_slider_residual_heat",
+    "cost": 4900000.0
+   },
+   {
+    "id": "thermal_slider_ultra_sensitive",
+    "name": "Teflon Rail",
+    "description": "Further increases slider tracking responsiveness.",
+    "effectValue": 1,
+    "requiredLevel": 1,
+    "requiredMark": 5,
+    "requires": null,
+    "cost": 3700000.0
+   },
+   {
+    "id": "thermal_slider_superheat",
+    "name": "Superheat",
+    "description": "Pushing heat past the normal ceiling triggers superheat, lifting neighbor bonuses to ×2.",
+    "effectValue": 1,
+    "requiredLevel": 1,
+    "requiredMark": 6,
+    "requires": "thermal_slider_residual_heat",
+    "cost": 27000000.0
+   },
+   {
+    "id": "thermal_slider_internal_combustion",
+    "name": "Internal Combustion",
+    "description": "Sliding charges an engine that auto-runs the slider for 20 seconds.",
+    "effectValue": 1,
+    "requiredLevel": 1,
+    "requiredMark": 7,
+    "requires": null,
+    "cost": 8000000.0
+   }
+  ]
+ },
+ "water": {
+  "name": "Aquarium",
+  "shortName": "Aqua",
+  "description": "Surprise, it's a nautilus.",
+  "category": null,
+  "baseCost": 2600000.0,
+  "costMultiplier": null,
+  "levelCostScale": null,
+  "ascendedBaseCost": null,
+  "baseProduction": 1000.0,
+  "width": 1,
+  "height": 2,
+  "displayOrder": null,
+  "specialUpgrades": [
+   {
+    "id": "water_exotic_treats",
+    "name": "Exotic Treats",
+    "description": "Product merges occasionally leave a treat in the Chamber. Drag it to the tank and he eats it.",
+    "effectValue": 1,
+    "requiredLevel": 25,
+    "requiredMark": null,
+    "requires": null,
+    "cost": 32000000.0
+   },
+   {
+    "id": "water_heater",
+    "name": "Heater",
+    "description": "A warm tank makes him livelier — quicker to notice food, quicker to the cursor — and gives him a favorite spot to settle by.",
+    "effectValue": 1,
+    "requiredLevel": 75,
+    "requiredMark": null,
+    "requires": null,
+    "cost": 68000000.0
+   },
+   {
+    "id": "water_snail",
+    "name": "Cleaner Snail",
+    "description": "A snail grazes the algae that blooms in foul water, so he works hardest when the tank is dirtiest.",
+    "effectValue": 1,
+    "requiredLevel": 50,
+    "requiredMark": 2,
+    "requires": null,
+    "cost": 110000000.0
+   },
+   {
+    "id": "water_coral",
+    "name": "Coral Seeding",
+    "description": "Grows coral fronds in clean water for stacking bonuses; fouls bleach them.",
+    "effectValue": 1,
+    "requiredLevel": 100,
+    "requiredMark": 3,
+    "requires": null,
+    "cost": 180000000.0
+   },
+   {
+    "id": "water_glass_canopy",
+    "name": "Glass Canopy",
+    "description": "A cover over the tank: less evaporation, less dust, so the water fouls noticeably slower.",
+    "effectValue": 1,
+    "requiredLevel": 50,
+    "requiredMark": 4,
+    "requires": null,
+    "cost": 260000000.0
+   },
+   {
+    "id": "water_shoal",
+    "name": "Shoal",
+    "description": "Adds a school of fish, boosting the clear-water global bonus by 50%.",
+    "effectValue": 1,
+    "requiredLevel": 100,
+    "requiredMark": 5,
+    "requires": null,
+    "cost": 420000000.0
+   },
+   {
+    "id": "water_auto_feeder",
+    "name": "Live Rock",
+    "description": "Porous rock seeded with bacteria — better filtration media for the snail to work with.",
+    "effectValue": 1,
+    "requiredLevel": 50,
+    "requiredMark": 6,
+    "requires": "water_snail",
+    "cost": 650000000.0
+   },
+   {
+    "id": "water_thriving_reef",
+    "name": "Thriving Reef",
+    "description": "Coral grows twice as fast, and the water fouls half as fast while the app is open.",
+    "effectValue": 1,
+    "requiredLevel": 100,
+    "requiredMark": 7,
+    "requires": "water_coral",
+    "cost": 950000000.0
+   },
+   {
+    "id": "water_symbiosis",
+    "name": "Symbiosis",
+    "description": "Doubles the aquarium's total bonus when water is 100% clear with a full reef.",
+    "effectValue": 1,
+    "requiredLevel": 100,
+    "requiredMark": 8,
+    "requires": "water_thriving_reef",
+    "cost": 1400000000.0
+   }
+  ]
+ },
+ "pomodoro": {
+  "name": "Pomodoro Machine",
+  "shortName": "Pomo",
+  "description": "Set off on a timed trip and collect the board’s saved [[term:production]] on arrival.",
+  "category": null,
+  "baseCost": 1300000000.0,
+  "costMultiplier": null,
+  "levelCostScale": 0.2076923076923077,
+  "ascendedBaseCost": 540000000.0,
+  "baseProduction": 63000.0,
+  "width": 2,
+  "height": 2,
+  "displayOrder": null,
+  "specialUpgrades": [
+   {
+    "id": "pomodoro_walkman",
+    "name": "Walkman",
+    "description": "The [[literal:music_box|Music Box]] stays behind on your trip and can keep playing music.",
+    "effectValue": 1,
+    "requiredLevel": 1,
+    "requiredMark": null,
+    "requires": null,
+    "cost": 13000000.0
+   },
+   {
+    "id": "pomodoro_extended_flow_1",
+    "name": "Extended Range I",
+    "description": "Extends the maximum trip length to 45 minutes.",
+    "effectValue": 1,
+    "requiredLevel": 15,
+    "requiredMark": null,
+    "requires": null,
+    "cost": 4200000000.0
+   },
+   {
+    "id": "pomodoro_extended_flow_2",
+    "name": "Extended Range II",
+    "description": "Extends the maximum trip length to 60 minutes.",
+    "effectValue": 1,
+    "requiredLevel": 40,
+    "requiredMark": null,
+    "requires": null,
+    "cost": 8800000000.0
+   },
+   {
+    "id": "pomodoro_kinetic_pocket",
+    "name": "Manual Bypass",
+    "description": "The [[term:product]] Cutter, [[term:thermal_slider]] and Char Crusher keep working during trips, taking [[term:synergy]] from adjacent widgets’ base output.",
+    "effectValue": 1,
+    "requiredLevel": 1,
+    "requiredMark": 2,
+    "requires": null,
+    "cost": 5000000000.0
+   },
+   {
+    "id": "pomodoro_momentum",
+    "name": "Destination",
+    "description": "Sets a target interval calibrated to afford your next [[term:wishlist]] item.",
+    "effectValue": 1,
+    "requiredLevel": 50,
+    "requiredMark": 2,
+    "requires": null,
+    "cost": 12000000000.0
+   },
+   {
+    "id": "pomodoro_standing_order",
+    "name": "Fixed Arrival",
+    "description": "Align the dial with Destination to settle this trip at its expected payout instead of a random draw.",
+    "effectValue": 1,
+    "requiredLevel": 1,
+    "requiredMark": 3,
+    "requires": null,
+    "cost": 2800000000.0
+   },
+   {
+    "id": "pomodoro_peak_performance",
+    "name": "Optimal Arrival",
+    "description": "Completed trips always receive the highest payout in their range.",
+    "effectValue": 1,
+    "requiredLevel": 50,
+    "requiredMark": 3,
+    "requires": null,
+    "cost": 36000000000.0
+   }
+  ]
+ },
+ "clipboard": {
+  "name": "Photocopier",
+  "shortName": "Copier",
+  "description": "When you copy, it gets to work.",
+  "category": null,
+  "baseCost": 13000000000.0,
+  "costMultiplier": null,
+  "levelCostScale": null,
+  "ascendedBaseCost": null,
+  "baseProduction": 545000.0,
+  "width": 2,
+  "height": 2,
+  "displayOrder": null,
+  "specialUpgrades": [
+   {
+    "id": "copier_deep_well",
+    "name": "Deep Well",
+    "description": "Doubles how much ink every cartridge holds.",
+    "effectValue": 1,
+    "requiredLevel": 10,
+    "requiredMark": null,
+    "requires": null,
+    "cost": 69000000000.0
+   },
+   {
+    "id": "copier_toner",
+    "name": "Premium Toner",
+    "description": "Doubles base payout per printed copy.",
+    "effectValue": 1,
+    "requiredLevel": 15,
+    "requiredMark": null,
+    "requires": null,
+    "cost": 79000000000.0
+   },
+   {
+    "id": "copier_cmyk",
+    "name": "CMYK Kit",
+    "description": "Installs full-color ink bays and accepts image and file copy jobs.",
+    "effectValue": 1,
+    "requiredLevel": 25,
+    "requiredMark": null,
+    "requires": null,
+    "cost": 120000000000.0
+   },
+   {
+    "id": "copier_servo_motors",
+    "name": "Servo Motors",
+    "description": "Shortens the warm-up by 5 seconds and speeds printing from 2.75s to 2s a page.",
+    "effectValue": 1,
+    "requiredLevel": 35,
+    "requiredMark": 2,
+    "requires": null,
+    "cost": 450000000000.0
+   },
+   {
+    "id": "copier_homeopathic_ink",
+    "name": "Sympathetic Ink",
+    "description": "An adjacent Aquarium grants infinite ink without needing refills.",
+    "effectValue": 1,
+    "requiredLevel": 40,
+    "requiredMark": 2,
+    "requires": null,
+    "cost": 170000000000.0
+   },
+   {
+    "id": "copier_parallel_feeder",
+    "name": "Parallel Feeder",
+    "description": "Expands the visible print queue from 5 to 8 jobs.",
+    "effectValue": 1,
+    "requiredLevel": 50,
+    "requiredMark": 3,
+    "requires": null,
+    "cost": 670000000000.0
+   },
+   {
+    "id": "copier_copy_furnace",
+    "name": "Copy Furnace",
+    "description": "Triples payout and accelerates print speeds by 25%.",
+    "effectValue": 1,
+    "requiredLevel": 75,
+    "requiredMark": 3,
+    "requires": null,
+    "cost": 1400000000000.0
+   }
+  ]
+ },
+ "load": {
+  "name": "Load Monitor",
+  "shortName": null,
+  "description": "What if your CPU can be even more productive?",
+  "category": null,
+  "baseCost": 280000000000.0,
+  "costMultiplier": null,
+  "levelCostScale": null,
+  "ascendedBaseCost": null,
+  "baseProduction": 4500000.0,
+  "width": 2,
+  "height": 1,
+  "displayOrder": null,
+  "specialUpgrades": [
+   {
+    "id": "load_duty_cycle",
+    "name": "Duty Cycle",
+    "description": "Triples output when balanced between idle and heavy work.",
+    "effectValue": 1,
+    "requiredLevel": 15,
+    "requiredMark": null,
+    "requires": null,
+    "cost": 1500000000000.0
+   },
+   {
+    "id": "load_helicorder",
+    "name": "Helicorder",
+    "description": "A stylus records usage patterns onto a revolving drum.",
+    "effectValue": 1,
+    "requiredLevel": 40,
+    "requiredMark": null,
+    "requires": null,
+    "cost": 3100000000000.0
+   },
+   {
+    "id": "load_burn_in",
+    "name": "Burn-In",
+    "description": "Production scales with the amount of ink marked onto the drum.",
+    "effectValue": 1,
+    "requiredLevel": 60,
+    "requiredMark": 2,
+    "requires": "load_helicorder",
+    "cost": 5700000000000.0
+   },
+   {
+    "id": "load_deviation",
+    "name": "Deviation",
+    "description": "Pays a burst payout whenever your CPU usage behaves unusually for your computer.",
+    "effectValue": 1,
+    "requiredLevel": 80,
+    "requiredMark": 3,
+    "requires": null,
+    "cost": 10000000000000.0
+   },
+   {
+    "id": "load_shared_bus",
+    "name": "Shared Bus",
+    "description": "Boosts adjacent Widgets up to +50% when the instrument is clean.",
+    "effectValue": 1,
+    "requiredLevel": 100,
+    "requiredMark": 4,
+    "requires": null,
+    "cost": 18000000000000.0
+   }
+  ]
+ },
+ "dino": {
+  "name": "Bubbles MK-I",
+  "shortName": null,
+  "description": "From trash to treasured.",
+  "category": null,
+  "baseCost": 6500000000000.0,
+  "costMultiplier": null,
+  "levelCostScale": null,
+  "ascendedBaseCost": null,
+  "baseProduction": 150000000.0,
+  "width": 3,
+  "height": 1,
+  "displayOrder": null,
+  "specialUpgrades": [
+   {
+    "id": "dino_high_score",
+    "name": "High Score Bonus",
+    "description": "Passive Production scales with your all-time high score.",
+    "effectValue": 1,
+    "requiredLevel": 5,
+    "requiredMark": null,
+    "requires": null,
+    "cost": 21000000000000.0
+   },
+   {
+    "id": "dino_coin_collector",
+    "name": "Trail Coins",
+    "description": "Spawns collectible coins along the running track.",
+    "effectValue": 1,
+    "requiredLevel": 15,
+    "requiredMark": null,
+    "requires": null,
+    "cost": 28000000000000.0
+   },
+   {
+    "id": "dino_jump_bounty",
+    "name": "Jump Bounty",
+    "description": "Each jump earns 20 points. Press again in mid-air to do a trick for 80 more.",
+    "effectValue": 1,
+    "requiredLevel": 25,
+    "requiredMark": null,
+    "requires": null,
+    "cost": 40500000000000.0
+   },
+   {
+    "id": "dino_second_chance",
+    "name": "Spare Battery",
+    "description": "Adds one chance to regain confidence per run.",
+    "effectValue": 1,
+    "requiredLevel": 40,
+    "requiredMark": null,
+    "requires": null,
+    "cost": 59000000000000.0
+   },
+   {
+    "id": "dino_relay_dance",
+    "name": "Relay Dance",
+    "description": "Hit the street and dance with the PipWhiskers! Right-click to switch games, music, and pace.",
+    "effectValue": 1,
+    "requiredLevel": 1,
+    "requiredMark": 2,
+    "requires": null,
+    "cost": 19000000000000.0
+   },
+   {
+    "id": "dino_extra_life",
+    "name": "Backup Cell",
+    "description": "Adds another chance to regain confidence per run.",
+    "effectValue": 1,
+    "requiredLevel": 60,
+    "requiredMark": 2,
+    "requires": null,
+    "cost": 110000000000000.0
+   },
+   {
+    "id": "dino_nine_lives",
+    "name": "Auxiliary Core",
+    "description": "Adds two chances to regain confidence in the original run.",
+    "effectValue": 1,
+    "requiredLevel": 80,
+    "requiredMark": 3,
+    "requires": null,
+    "cost": 190000000000000.0
+   }
+  ]
+ },
+ "screen_time": {
+  "name": "Entropy Lamp",
+  "shortName": null,
+  "description": "A lava lamp that grows.",
+  "category": null,
+  "baseCost": 150000000000000.0,
+  "costMultiplier": null,
+  "levelCostScale": null,
+  "ascendedBaseCost": null,
+  "baseProduction": 1320000000.0,
+  "width": 1,
+  "height": 1,
+  "displayOrder": null,
+  "specialUpgrades": [
+   {
+    "id": "entropy_tempered_vessel",
+    "name": "Tempered Vessel",
+    "description": "+50% to the lamp's own share of the reservoir, and foreground input droplets add 50% more fill and activity.",
+    "effectValue": 1,
+    "requiredLevel": 15,
+    "requiredMark": null,
+    "requires": null,
+    "cost": 410000000000000.0
+   },
+   {
+    "id": "entropy_simmer",
+    "name": "Simmer",
+    "description": "Doubles passive reservoir accumulation and raises background input droplets' reservoir fill from 1/4 to 1/2 strength.",
+    "effectValue": 1,
+    "requiredLevel": 40,
+    "requiredMark": null,
+    "requires": null,
+    "cost": 1100000000000000.0
+   },
+   {
+    "id": "entropy_sweet_harvest",
+    "name": "Sweet Harvest",
+    "description": "Grants +25% bonus Product whenever you harvest the reservoir.",
+    "effectValue": 1,
+    "requiredLevel": 1,
+    "requiredMark": 2,
+    "requires": null,
+    "cost": 1500000000000000.0
+   },
+   {
+    "id": "entropy_reaction",
+    "name": "Reaction",
+    "description": "Reaction!!! At 100% activity, harvesting triggers a 7-second burst: triples every other widget's output and launches the reservoir at 1.5× in molten blobs.",
+    "effectValue": 1,
+    "requiredLevel": 50,
+    "requiredMark": 2,
+    "requires": null,
+    "cost": 2800000000000000.0
+   },
+   {
+    "id": "entropy_waste_heat",
+    "name": "Waste Heat",
+    "description": "Adjacent Char Crushers and Product Cutters cool 33% faster. Each finished vent adds 2.5% reservoir fill and 12% activity.",
+    "effectValue": 1,
+    "requiredLevel": 100,
+    "requiredMark": 2,
+    "requires": null,
+    "cost": 3500000000000000.0
+   },
+   {
+    "id": "entropy_residual_glow",
+    "name": "Residual Glow",
+    "description": "Reactions leave the lamp and its neighbors with a +25% boost for 10 minutes, and reservoir fill accumulates 25% faster.",
+    "effectValue": 1,
+    "requiredLevel": 50,
+    "requiredMark": 3,
+    "requires": null,
+    "cost": 4200000000000000.0
+   },
+   {
+    "id": "entropy_overpressure",
+    "name": "Overpressure",
+    "description": "Reservoir overflows to 150%, the lamp joins the 3×, and activity can be pushed to 125% (faster decay above 100%) for an 18-second Reaction.",
+    "effectValue": 1,
+    "requiredLevel": 50,
+    "requiredMark": 4,
+    "requires": null,
+    "cost": 6300000000000000.0
+   }
+  ]
+ },
+ "weather": {
+  "name": "Weather Station",
+  "shortName": "Weather",
+  "description": "Use global warming to your advantage.",
+  "category": null,
+  "baseCost": 4400000000000000.0,
+  "costMultiplier": null,
+  "levelCostScale": null,
+  "ascendedBaseCost": null,
+  "baseProduction": 4200000000.0,
+  "width": 1,
+  "height": 1,
+  "displayOrder": null,
+  "specialUpgrades": [
+   {
+    "id": "weather_fishing",
+    "name": "Weather Fishing",
+    "description": "Stows a balloon in the station's sky. Scroll to send it up, wait for a bite, and reel in what the weather left.",
+    "effectValue": 1,
+    "requiredLevel": 15,
+    "requiredMark": null,
+    "requires": null,
+    "cost": 1e+16
+   },
+   {
+    "id": "weather_chameleon",
+    "name": "Chameleon",
+    "description": "A chameleon moves onto the board and wears the weather. He watches the line, and can ride the basket for quicker bites.",
+    "effectValue": 1,
+    "requiredLevel": 40,
+    "requiredMark": null,
+    "requires": null,
+    "cost": 2.2e+16
+   },
+   {
+    "id": "weather_raven",
+    "name": "Raven",
+    "description": "A raven drops by to take the chameleon out for a while. Their return may bring a mystery letter with a photo. Keep an eye on the mail.",
+    "effectValue": 1,
+    "requiredLevel": 50,
+    "requiredMark": 2,
+    "requires": null,
+    "cost": 4e+16
+   },
+   {
+    "id": "weather_weatherproof",
+    "name": "Weatherproof Balloon",
+    "description": "The balloon can fly in rain, thunderstorms and snow.",
+    "effectValue": 1,
+    "requiredLevel": 75,
+    "requiredMark": 2,
+    "requires": null,
+    "cost": 7.1e+16
+   },
+   {
+    "id": "weather_stratosphere",
+    "name": "Stratosphere",
+    "description": "More line. The balloon reaches the top layer of the sky, where catches pay the most.",
+    "effectValue": 1,
+    "requiredLevel": 80,
+    "requiredMark": 3,
+    "requires": null,
+    "cost": 1.5e+17
+   }
+  ]
+ },
+ "loading_bar": {
+  "name": "Loading Bar",
+  "shortName": null,
+  "description": "Like you, it finishes what it starts. Mostly.",
+  "category": null,
+  "baseCost": 7.8e+16,
+  "costMultiplier": null,
+  "levelCostScale": null,
+  "ascendedBaseCost": null,
+  "baseProduction": 92000000000.0,
+  "width": 2,
+  "height": 1,
+  "displayOrder": null,
+  "specialUpgrades": [
+   {
+    "id": "loading_ssd",
+    "name": "SSD Install",
+    "description": "Increases progress bar fill speed by 50%.",
+    "effectValue": 1,
+    "requiredLevel": 5,
+    "requiredMark": null,
+    "requires": null,
+    "cost": 1.5e+17
+   },
+   {
+    "id": "loading_fake_99",
+    "name": "Error Correction",
+    "description": "Drops the 99% stall/failure rate from 35% down to 10%.",
+    "effectValue": 1,
+    "requiredLevel": 15,
+    "requiredMark": null,
+    "requires": null,
+    "cost": 2e+17
+   },
+   {
+    "id": "loading_multi_thread",
+    "name": "Multi-Thread",
+    "description": "Further accelerates progress bar advancing speed.",
+    "effectValue": 1,
+    "requiredLevel": 40,
+    "requiredMark": null,
+    "requires": null,
+    "cost": 4.2e+17
+   },
+   {
+    "id": "loading_percussive_maintenance",
+    "name": "Percussive Maintenance",
+    "description": "Each tap moves a running bar 100 times as far. Hovering at a stalled edge winds it up in one second instead of three.",
+    "effectValue": 1,
+    "requiredLevel": 100,
+    "requiredMark": null,
+    "requires": null,
+    "cost": 6e+17
+   },
+   {
+    "id": "loading_download_ram",
+    "name": "Download RAM",
+    "description": "At present, this modification does not add a bonus to completion rewards.",
+    "effectValue": 1,
+    "requiredLevel": 60,
+    "requiredMark": 2,
+    "requires": null,
+    "cost": 7.7e+17
+   },
+   {
+    "id": "loading_instant_finish",
+    "name": "Auto Retry",
+    "description": "Automatically restarts the bar 5 seconds after a loading crash.",
+    "effectValue": 1,
+    "requiredLevel": 80,
+    "requiredMark": 3,
+    "requires": null,
+    "cost": 1.4e+18
+   }
+  ]
+ },
+ "warp_machine": {
+  "name": "The Machine",
+  "shortName": "Machine",
+  "description": "The rules are dead set. The fine print, alive. Scroll anywhere, and your wager is laid. Watch its eyes, not a trick is played.",
+  "category": null,
+  "baseCost": 100000000000000.0,
+  "costMultiplier": null,
+  "levelCostScale": null,
+  "ascendedBaseCost": null,
+  "baseProduction": 0,
+  "width": 2,
+  "height": 1,
+  "displayOrder": null,
+  "specialUpgrades": [
+   {
+    "id": "machine_freespin",
+    "name": "Monte's Blessing",
+    "description": "When a spin ends on a single Eye, the other reel re-spins free and keeps the better outcome.",
+    "effectValue": 1,
+    "requiredLevel": null,
+    "requiredMark": 1,
+    "requires": null,
+    "cost": null
+   },
+   {
+    "id": "machine_void_sieve",
+    "name": "Void Sieve",
+    "description": "Spins with a single Water pay +20% more.",
+    "effectValue": 1,
+    "requiredLevel": null,
+    "requiredMark": 2,
+    "requires": null,
+    "cost": null
+   },
+   {
+    "id": "machine_stake_ramp",
+    "name": "Obol Overdrive",
+    "description": "Hold the Machine while setting the Multiplier (right reel) to charge up to 5 Obols: up to +100% payout, ×30 jackpot.",
+    "effectValue": 5,
+    "requiredLevel": null,
+    "requiredMark": 3,
+    "requires": null,
+    "cost": null
+   },
+   {
+    "id": "machine_atmospheric_condenser",
+    "name": "Atmospheric Condenser",
+    "description": "Stronger Warp Weather stakes faster on scroll, with a chance to condense a bonus Warp Obol on settle.",
+    "effectValue": 1,
+    "requiredLevel": null,
+    "requiredMark": 4,
+    "requires": null,
+    "cost": null
+   },
+   {
+    "id": "machine_quantum_echo",
+    "name": "Occult Insurance",
+    "description": "Takes 1% per payout. On an All-In bust, grants ×60 Passive Income for 60s (once per 24h).",
+    "effectValue": 60,
+    "requiredLevel": null,
+    "requiredMark": 5,
+    "requires": null,
+    "cost": null
+   }
+  ]
+ },
+ "warp_augur": {
+  "name": "The Augur",
+  "shortName": "Augur",
+  "description": "Six omens cast to read The Warp's skies. But all it wants to see are your eyes.",
+  "category": null,
+  "baseCost": 40000000000000.0,
+  "costMultiplier": null,
+  "levelCostScale": null,
+  "ascendedBaseCost": null,
+  "baseProduction": 0,
+  "width": 1,
+  "height": 1,
+  "displayOrder": null,
+  "specialUpgrades": [
+   {
+    "id": "augur_forecast",
+    "name": "The Forecast",
+    "description": "Reveals the 6 weather casts rolled for the next Epoch. One is guaranteed to happen.",
+    "effectValue": 6,
+    "requiredLevel": null,
+    "requiredMark": 1,
+    "requires": null,
+    "cost": null
+   },
+   {
+    "id": "augur_shepherd",
+    "name": "Shepherd",
+    "description": "Hold to feed up to 4 Obols to narrow and heat the next Epoch. Some Widgets and Covenants ignore steered Warp Weather.",
+    "effectValue": 4,
+    "requiredLevel": null,
+    "requiredMark": 2,
+    "requires": null,
+    "cost": null
+   }
+  ]
+ },
+ "warp_salve": {
+  "name": "The Salve",
+  "shortName": "Salve",
+  "description": "It makes an excuse of your dullest chores. Give it time and a stir, something sweeter pours.",
+  "category": null,
+  "baseCost": 150000000000000.0,
+  "costMultiplier": null,
+  "levelCostScale": null,
+  "ascendedBaseCost": null,
+  "baseProduction": 0,
+  "width": 1,
+  "height": 3,
+  "displayOrder": null,
+  "specialUpgrades": []
+ }
+}

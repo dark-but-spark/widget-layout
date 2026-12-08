@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.vscode/
+.idea/
+
+# 你的存档派生数据（含棋盘、PPS、操作频率）——不随仓库发布
+out/
+assets/shot*.png
+assets/tiles_orig/
+data/kappa.json
+
+# 本地游戏源码（提取脚本用环境变量 WIDGET_IDLE_GAME_JS 指过来）
+game.js
+Widget Idle*/

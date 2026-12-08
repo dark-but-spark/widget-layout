@@ -1,0 +1,278 @@
+{
+ "mako": {
+  "id": "mako",
+  "name": "Mako",
+  "description": "Cool tidepool. Calm focus. The default.",
+  "colors": [
+   "#415564",
+   "#37627B",
+   "#307088",
+   "#2E7E89",
+   "#3E8A89",
+   "#59948B",
+   "#789B92"
+  ],
+  "colors_dark": [
+   "#6E8493",
+   "#6996B1",
+   "#69A8C2",
+   "#6FBCC7",
+   "#81CDCC",
+   "#9FDCD1",
+   "#C2E8DE"
+  ]
+ },
+ "rocket": {
+  "id": "rocket",
+  "name": "Rocket",
+  "description": "Workshop in golden hour. Terracotta and kiln.",
+  "colors": [
+   "#704447",
+   "#874747",
+   "#9E4943",
+   "#AD5345",
+   "#B06550",
+   "#AC7A66",
+   "#A98B7C"
+  ],
+  "colors_dark": [
+   "#A17174",
+   "#C07978",
+   "#DD8178",
+   "#F1907E",
+   "#F8A68F",
+   "#F6BFAA",
+   "#F6D6C7"
+  ]
+ },
+ "cividis": {
+  "id": "cividis",
+  "name": "Cividis",
+  "description": "Herbarium, linen, sage. Accessibility-first.",
+  "colors": [
+   "#465463",
+   "#555E68",
+   "#67685D",
+   "#77734D",
+   "#8B7C3C",
+   "#9A863C",
+   "#A19254"
+  ],
+  "colors_dark": [
+   "#738292",
+   "#87909C",
+   "#9EA094",
+   "#B4B087",
+   "#CDBE7D",
+   "#E2CD83",
+   "#EEDF9E"
+  ]
+ },
+ "sakura": {
+  "id": "sakura",
+  "name": "Sakura",
+  "description": "Cherry blossom. Peach rose, gentle bloom.",
+  "colors": [
+   "#B01F51",
+   "#C02B59",
+   "#CD3A62",
+   "#DB476B",
+   "#E95476",
+   "#F76182",
+   "#F87A91"
+  ],
+  "colors_dark": [
+   "#D5426D",
+   "#E75379",
+   "#F76687",
+   "#F8869A",
+   "#F9A1AE",
+   "#FBBAC2",
+   "#FCD2D7"
+  ]
+ },
+ "mono": {
+  "id": "mono",
+  "name": "Mono",
+  "description": "Graphite and silver. Pure shade, zero tint.",
+  "colors": [
+   "#4F5359",
+   "#585D64",
+   "#62676F",
+   "#6C727A",
+   "#777D85",
+   "#828890",
+   "#8F9396"
+  ],
+  "colors_dark": [
+   "#7C8187",
+   "#8A9097",
+   "#999FA7",
+   "#A8AEB7",
+   "#B8BEC7",
+   "#C8CED7",
+   "#DADEE2"
+  ]
+ },
+ "arabica": {
+  "id": "arabica",
+  "name": "Arabica",
+  "description": "Game of loss. 3am desk. The wrong palette.",
+  "colors": [
+   "#634C47",
+   "#755443",
+   "#835E40",
+   "#8D6A43",
+   "#96764E",
+   "#998463",
+   "#A09078"
+  ],
+  "colors_dark": [
+   "#927A74",
+   "#AA8674",
+   "#BD9576",
+   "#CCA67D",
+   "#DAB78E",
+   "#E1CAA8",
+   "#ECDBC2"
+  ]
+ },
+ "cyanotype": {
+  "id": "cyanotype",
+  "name": "Cyanotype",
+  "description": "Blueprint ink on sun paper.",
+  "colors": [
+   "#47526C",
+   "#475C87",
+   "#47679C",
+   "#4C73A5",
+   "#5780A9",
+   "#678CA9",
+   "#7C96A8"
+  ],
+  "colors_dark": [
+   "#74809C",
+   "#788FBE",
+   "#7D9FD8",
+   "#87B1E6",
+   "#97C2EE",
+   "#ADD3F3",
+   "#C6E3F6"
+  ]
+ },
+ "verdigris": {
+  "id": "verdigris",
+  "name": "Verdigris",
+  "description": "Old copper, rained on.",
+  "colors": [
+   "#654C3F",
+   "#645A55",
+   "#596D61",
+   "#547C65",
+   "#56896E",
+   "#63947C",
+   "#789C8C"
+  ],
+  "colors_dark": [
+   "#95796C",
+   "#988D86",
+   "#8FA498",
+   "#90BAA0",
+   "#97CCAE",
+   "#A8DBC2",
+   "#C2E8D7"
+  ]
+ },
+ "lichen": {
+  "id": "lichen",
+  "name": "Lichen",
+  "description": "Grey-green on stone.",
+  "colors": [
+   "#4E535C",
+   "#585D63",
+   "#5E6B60",
+   "#667762",
+   "#718367",
+   "#7E8D72",
+   "#8C9681"
+  ],
+  "colors_dark": [
+   "#7B808A",
+   "#8A9096",
+   "#95A297",
+   "#A2B49E",
+   "#B1C5A7",
+   "#C3D4B7",
+   "#D8E3CC"
+  ]
+ },
+ "tangerine": {
+  "id": "tangerine",
+  "name": "Tangerine",
+  "description": "Peel and zest.",
+  "colors": [
+   "#994918",
+   "#A6541B",
+   "#B35F1F",
+   "#C06A22",
+   "#CC7526",
+   "#D78232",
+   "#DE9044"
+  ],
+  "colors_dark": [
+   "#C46021",
+   "#D76E26",
+   "#EA7D2B",
+   "#F8903F",
+   "#F9A96B",
+   "#F9C194",
+   "#F8D7BB"
+  ]
+ },
+ "nocturne": {
+  "id": "nocturne",
+  "name": "Nocturne",
+  "description": "Lavender after midnight.",
+  "colors": [
+   "#4F5068",
+   "#5B5681",
+   "#6A5D93",
+   "#79659D",
+   "#8770A3",
+   "#927DA5",
+   "#9B8BA6"
+  ],
+  "colors_dark": [
+   "#7C7E98",
+   "#8D89B7",
+   "#A194CF",
+   "#B6A2DE",
+   "#C9B1E8",
+   "#D9C3EF",
+   "#E8D6F4"
+  ]
+ },
+ "oxide": {
+  "id": "oxide",
+  "name": "Oxide",
+  "description": "Ledger red on soot.",
+  "colors": [
+   "#4E5359",
+   "#575D64",
+   "#895952",
+   "#A85749",
+   "#B95E4A",
+   "#BA715B",
+   "#B28774"
+  ],
+  "colors_dark": [
+   "#7B8187",
+   "#899098",
+   "#C48F88",
+   "#EB9383",
+   "#F9A591",
+   "#FABDAA",
+   "#FCD4C4"
+  ]
+ }
+}
