@@ -16,6 +16,10 @@ from wlayout.save import Board, Placed                   # noqa: E402
 OBSERVED = {"nut_cutter": 0.29, "water": 0.21, "char_crusher": 0.12,
             "clipboard": 0.11, "clock": 0.09}
 
+# 依赖「本机真实存档」的测试：没有存档就跳过（仓库自带示例存档不足以断言具体数值）
+REAL_SAVE = os.path.exists(save.slot_path("game-storage-new-active-slot"))
+requires_save = unittest.skipUnless(REAL_SAVE, "需要本机游戏存档（示例见 data/sample_save.json）")
+
 
 def _w(kind, x, y, level=100, mark=16, specials=()):
     return Placed(iid=f"{kind}@{x},{y}", kind=kind, level=level, mark=mark, x=x, y=y,
@@ -68,6 +72,7 @@ class TestGeometry(unittest.TestCase):
         self.assertTrue(b.overlaps())
 
 
+@requires_save
 class TestModel(unittest.TestCase):
     def setUp(self):
         self.board = _board([
@@ -116,6 +121,7 @@ class TestModel(unittest.TestCase):
         self.assertAlmostEqual(total / 1e41, 1.0, places=6)
 
 
+@requires_save
 class TestOptimizer(unittest.TestCase):
     def test_decode_is_legal(self):
         board = save.load_board()
@@ -155,6 +161,7 @@ class TestOptimizer(unittest.TestCase):
         self.assertGreater(len(sigs), 1, "四个目标应给出不同布局")
 
 
+@requires_save
 class TestPackings(unittest.TestCase):
     def test_packing_covers_all_shapes(self):
         board = save.load_board()
@@ -191,6 +198,7 @@ class TestPackings(unittest.TestCase):
         self.assertGreaterEqual(total, before * 0.999)
 
 
+@requires_save
 class TestRender(unittest.TestCase):
     def test_png_written(self):
         board = save.load_board()
@@ -206,6 +214,7 @@ if __name__ == "__main__":
     unittest.main(verbosity=2)
 
 
+@requires_save
 class TestPalette(unittest.TestCase):
     def test_palettes_extracted(self):
         self.assertEqual(len(defs.palettes()), 12)
@@ -227,6 +236,7 @@ class TestPalette(unittest.TestCase):
             self.assertGreater(os.path.getsize(path), 10_000)
 
 
+@requires_save
 class TestPromptPack(unittest.TestCase):
     def test_prompts_cover_all_widgets(self):
         import io
@@ -257,6 +267,7 @@ class TestPromptPack(unittest.TestCase):
         self.assertIn("Aquarium", out.stdout)
 
 
+@requires_save
 class TestTilePrep(unittest.TestCase):
     def test_prepare_knocks_out_background(self):
         import subprocess
@@ -350,6 +361,7 @@ class TestSpriteFit(unittest.TestCase):
         self.assertEqual(out.size, (400, 400))
 
 
+@requires_save
 class TestHistory(unittest.TestCase):
     def setUp(self):
         from wlayout import history
@@ -420,6 +432,7 @@ class TestWarpWeather(unittest.TestCase):
         self.assertAlmostEqual(f1, f2, places=6)
 
 
+@requires_save
 class TestUpgrades(unittest.TestCase):
     def setUp(self):
         from wlayout import upgrades
@@ -465,6 +478,7 @@ class TestUpgrades(unittest.TestCase):
                                delta=1e-6 * hr["current"])
 
 
+@requires_save
 class TestSalve(unittest.TestCase):
     def test_salve_has_zero_wps(self):
         from wlayout.save import Board, Placed
@@ -506,6 +520,7 @@ class TestSalve(unittest.TestCase):
         self.assertFalse([x for x in parked if x.kind == "warp_salve"])
 
 
+@requires_save
 class TestSalveExchange(unittest.TestCase):
     def test_quote_is_600s_of_production(self):
         self.assertAlmostEqual(model.salve_quote(1e40), 6e42, places=30)
@@ -535,6 +550,7 @@ class TestSalveExchange(unittest.TestCase):
                          "灵膏要留着换 obol，不该被收走")
 
 
+@requires_save
 class TestInteraction(unittest.TestCase):
     def setUp(self):
         from wlayout import interaction
@@ -603,6 +619,7 @@ class TestInteraction(unittest.TestCase):
         self.assertGreater(total, 0)
 
 
+@requires_save
 class TestActiveWillingness(unittest.TestCase):
     def setUp(self):
         from wlayout import active, interaction, history
@@ -649,6 +666,7 @@ class TestActiveWillingness(unittest.TestCase):
         self.assertEqual(vals, sorted(vals))
 
 
+@requires_save
 class TestIncomeObjective(unittest.TestCase):
     def test_income_weights_from_save(self):
         from wlayout import history, interaction, optimizer
@@ -692,6 +710,7 @@ class TestIncomeObjective(unittest.TestCase):
         self.assertIn("收入权重", r.stdout)
 
 
+@requires_save
 class TestAdvice(unittest.TestCase):
     def test_advice_runs(self):
         import subprocess
@@ -704,6 +723,7 @@ class TestAdvice(unittest.TestCase):
             self.assertIn(section, r.stdout)
 
 
+@requires_save
 class TestValidate(unittest.TestCase):
     def test_validate_outputs_mae_and_spearman(self):
         import subprocess
@@ -715,6 +735,7 @@ class TestValidate(unittest.TestCase):
         self.assertIn("MAE", r.stdout)
 
 
+@requires_save
 class TestParticipation(unittest.TestCase):
     def setUp(self):
         from wlayout import participation
@@ -765,6 +786,7 @@ class TestParticipation(unittest.TestCase):
         self.assertIn("crusher_type", backgrounds)
 
 
+@requires_save
 class TestWatch(unittest.TestCase):
     def _write_log(self, path):
         import io
@@ -815,6 +837,7 @@ class TestWatch(unittest.TestCase):
             self.assertTrue(os.path.exists(latest))
 
 
+@requires_save
 class TestSegments(unittest.TestCase):
     def test_find_breaks_on_decade_jumps(self):
         from wlayout import segments as sg
@@ -843,6 +866,7 @@ class TestSegments(unittest.TestCase):
         self.assertGreater(series[-1]["wps"], 0)
 
 
+@requires_save
 class TestInspect(unittest.TestCase):
     def test_inspect_runs(self):
         import subprocess
@@ -862,6 +886,7 @@ class TestInspect(unittest.TestCase):
         self.assertIn("PPS", r.stdout)
 
 
+@requires_save
 class TestUsage(unittest.TestCase):
     def setUp(self):
         from wlayout import usage
@@ -902,6 +927,7 @@ class TestUsage(unittest.TestCase):
         self.assertGreater(daily[-1]["hours"], 0)
 
 
+@requires_save
 class TestLocalCheck(unittest.TestCase):
     def test_localcheck_reports_moves(self):
         import subprocess
@@ -932,6 +958,7 @@ class TestLocalCheck(unittest.TestCase):
         self.assertGreaterEqual(total + 1e-9, cur)
 
 
+@requires_save
 class TestFlags(unittest.TestCase):
     def setUp(self):
         from wlayout import flags
@@ -981,6 +1008,7 @@ class TestFlags(unittest.TestCase):
         self.assertEqual(p.jewel_iid, self.f.jewel_iid)
 
 
+@requires_save
 class TestVariants(unittest.TestCase):
     def setUp(self):
         from wlayout import variants
@@ -1028,6 +1056,7 @@ class TestVariants(unittest.TestCase):
         self.assertLess(flow, syn, "Flow 有拥挤惩罚，邻居多时应该更低")
 
 
+@requires_save
 class TestAscension(unittest.TestCase):
     def test_derive_from_save(self):
         from wlayout import ascension
@@ -1050,6 +1079,7 @@ class TestAscension(unittest.TestCase):
             self.assertTrue(rows[k]["wired"])
 
 
+@requires_save
 class TestPrecision(unittest.TestCase):
     """产出必须是 double 级精度，且等级/刻印确实参与计算"""
 
@@ -1080,6 +1110,7 @@ class TestPrecision(unittest.TestCase):
         self.assertLess(abs(v1 - v2) / v1, 1e-15)
 
 
+@requires_save
 class TestAscensionBlueprints(unittest.TestCase):
     def test_nodes_extracted(self):
         from wlayout import ascension
@@ -1110,6 +1141,7 @@ class TestAscensionBlueprints(unittest.TestCase):
             self.assertTrue(eff["clipboard.infinite_ink"])
 
 
+@requires_save
 class TestAutoPocket(unittest.TestCase):
     def test_drops_enough_widgets(self):
         """16 台 33 格 > 28 格：应一次给出多台留在 Pocket，并给出可行得分"""

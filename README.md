@@ -309,6 +309,43 @@ python -m wlayout.cli opt --objective income   # 用实测「真实收入 ÷ 被
 - **主动意愿**：只统计必须盯着做的操作（滑杆、老虎机、拾取、喂 Obol、番茄钟、恐龙），
   冲压点击 / 粉碎机打字属于背景可触发，不算；输出每动作次数、边际换算率与收益曲线。
 
+
+## 给别人测试（不需要装游戏）
+
+仓库自带一份**脱敏的示例存档** `data/sample_save.json`：没有本机存档时会自动用它
+（stderr 会打一行提示），所以直接 clone 就能跑通全部命令。
+
+```bash
+git clone https://github.com/dark-but-spark/widget-layout
+cd widget-layout
+
+python -m wlayout.cli sim            # 产出拆解（会自动加载示例存档）
+python -m wlayout.cli strategy       # 一条命令跑完整最优策略
+python -m wlayout.cli advice         # 一页汇总
+python -m wlayout.cli validate       # 用日线数据验证模型（示例档也有 6 天日线）
+python tools/check.py --fast         # 自检：单测 + 14 条命令冒烟
+```
+
+有真实存档时用 `--save` 指过去（或直接放默认位置，工具会自动找到）：
+
+```bash
+python -m wlayout.cli sim --save "path/to/game-storage-new-slot-1.json"
+```
+
+**希望帮忙测的点**
+
+| # | 场景 | 怎么算通过 |
+|---|---|---|
+| 1 | 任意 Python 3.10+ 环境 | `python -m unittest discover -s tests` 不报错（无存档时多数用例 skip 属正常） |
+| 2 | 你的存档能解析 | `python -m wlayout.cli sim` 打印出逐组件产出、占比、观察占比两列 |
+| 3 | 模型是否贴近实际 | `python -m wlayout.cli validate --days 3` 的 MAE / Spearman 是否在你可接受范围 |
+| 4 | 布局建议是否可操作 | `python -m wlayout.cli opt --objective balanced` 的移动清单能否在游戏里照做 |
+| 5 | 交互/概率接口是否合理 | `python -m wlayout.cli interaction`、`expect`、`participation` 的数字是否符合你的体感 |
+| 6 | 渲染 | `pip install matplotlib pillow` 后 `python -m wlayout.cli render --out out/board.png` |
+
+反馈时请附：`python --version`、出问题的命令 + 报错、以及（可选）你的存档里
+`upgrades.doctrineLevels` 与 `historyLongTerm` 的形状（不要贴完整存档）。
+
 ## 文档
 
 | 文档 | 内容 |

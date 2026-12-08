@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: 单元测试（无存档 → 自动用 data/sample_save.json）
+        run: python -m unittest discover -s tests -v
+      - name: 面板渲染依赖
+        run: python -m pip install --quiet matplotlib pillow
+      - name: 命令冒烟
+        run: python tools/check.py --fast
+      - name: 示例存档可用性
+        run: |
+          python -m wlayout.cli sim
+          python -m wlayout.cli strategy --packings 4 --iters 60

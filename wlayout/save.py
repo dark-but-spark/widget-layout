@@ -12,6 +12,8 @@ from dataclasses import dataclass, field
 from . import defs
 
 SAVE_ROOT = os.path.join(os.environ.get("APPDATA", ""), "widget-idle-save-data", "game-saves-v1")
+SAMPLE_SAVE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                           "data", "sample_save.json")
 
 
 @dataclass
@@ -90,13 +92,31 @@ def slot_path(key: str) -> str:
 
 
 def load_state(path: str | None = None) -> dict:
-    """读存档根 state（公开接口）"""
+    """
+    读存档根 state（公开接口）。
+
+    找不到真实存档时回落到仓库自带示例 `data/sample_save.json`，
+    这样没装游戏的人也能跑通所有命令（会在 stderr 打一行提示）。
+    """
     if path:
         with io.open(path, encoding="utf-8") as fh:
             j = json.load(fh)
         return j.get("state", j)
-    active = json.load(io.open(slot_path("game-storage-new-active-slot"), encoding="utf-8"))["activeSlotId"]
-    return json.load(io.open(slot_path("game-storage-new-" + active), encoding="utf-8")).get("state", {})
+    try:
+        with io.open(slot_path("game-storage-new-active-slot"), encoding="utf-8") as fh:
+            active = json.load(fh)["activeSlotId"]
+        with io.open(slot_path("game-storage-new-" + active), encoding="utf-8") as fh:
+            return json.load(fh).get("state", {})
+    except Exception:
+        sample = globals().get("SAMPLE_SAVE")
+        if sample and os.path.exists(sample):
+            import sys as _sys
+            print(f"[提示] 未找到本机存档，改用示例存档 {os.path.basename(sample)}"
+                  f"（可用 --save 指定）", file=_sys.stderr)
+            with io.open(sample, encoding="utf-8") as fh:
+                return json.load(fh).get("state", {})
+        raise FileNotFoundError(
+            "读不到存档：请确认游戏存档存在，或用 --save 指定 JSON（也可用 data/sample_save.json）")
 
 
 def load_board(path: str | None = None, include_pocket: bool = True,

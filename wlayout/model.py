@@ -420,6 +420,54 @@ def calibrate(board: Board, observed: dict[str, float], p: Params | None = None,
     return p
 
 
+def attribute_kappa(board: Board, observed: dict[str, float],
+                   p: Params | None = None) -> Params:
+    """
+    闭式归因：不再迭代拟合，直接按「真实占比 ÷ 公式产出占比」一次性算 kappa。
+
+        kappa_kind = 目标占比_kind / 模型占比_kind（kappa=1 时）
+
+    与 `calibrate()` 的区别：
+      · 不迭代、不分组、没有阻尼与上限
+      · 每个组件各自一个系数，占比**精确命中**（构造上成立）
+      · 缺点：吸收得更彻底，布局变化只剩结构项（邻接/加热/辐射）起作用
+
+    存档里本来就有占比（statsIncome.byWidget / 日线 avgWpsByWidget），
+    所以"拟合"这一步可以退化成这道闭式换算。
+    """
+    p = Params(**{**p.__dict__}) if p else Params()
+    p.kappa = {}
+    kinds_on_board = {w.kind for w in board.placed()}
+    obs = {k: float(v) for k, v in observed.items()
+           if float(v) > 0 and k in kinds_on_board}
+    if not obs:
+        return p
+    s_obs = sum(obs.values())
+    target = {k: v / s_obs for k, v in obs.items()}
+    for k in kinds_on_board:
+        p.kappa.setdefault(k, 1.0)
+
+    # 各组件产出对自己的 kappa 单调递增，所以迭代几次就收敛
+    # （辐射协同/加热会让一次闭式不准，所以循环到误差 < 0.05pp）
+    for _ in range(30):
+        det = solve(board, p)
+        total = sum(d.final for d in det.values()) or 1.0
+        got: dict[str, float] = {}
+        for d in det.values():
+            got[d.kind] = got.get(d.kind, 0.0) + d.final / total
+        worst = 0.0
+        for kind, want in target.items():
+            g = got.get(kind, 0.0)
+            if g <= 0:
+                continue
+            ratio = want / g
+            worst = max(worst, abs(math.log(max(1e-12, ratio))))
+            p.kappa[kind] *= ratio ** 0.7
+        if worst < 5e-4:            # ≈0.05pp
+            break
+    return p
+
+
 def calibrate_epoch(board: Board, p: Params, target_share: float,
                     lo: float = 1.0, hi: float = 1e6) -> float:
     """反解「相位变化间隔」：让占候仪的产出占比等于观察值（二分）"""

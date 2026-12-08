@@ -1,0 +1,430 @@
+{
+ "version": 0,
+ "savedAt": 1700000000000,
+ "state": {
+  "placedWidgets": [
+   {
+    "instanceId": "clock-a",
+    "widgetId": "clock",
+    "level": 20,
+    "mark": 3,
+    "position": {
+     "x": 0,
+     "y": 0
+    },
+    "specialUpgrades": [],
+    "customData": {}
+   },
+   {
+    "instanceId": "water-b",
+    "widgetId": "water",
+    "level": 20,
+    "mark": 3,
+    "position": {
+     "x": 1,
+     "y": 0
+    },
+    "specialUpgrades": [
+     "water_heater"
+    ],
+    "customData": {}
+   },
+   {
+    "instanceId": "clipboard-c",
+    "widgetId": "clipboard",
+    "level": 20,
+    "mark": 3,
+    "position": {
+     "x": 2,
+     "y": 0
+    },
+    "specialUpgrades": [],
+    "customData": {}
+   },
+   {
+    "instanceId": "nut_cutter-d",
+    "widgetId": "nut_cutter",
+    "level": 20,
+    "mark": 3,
+    "position": {
+     "x": 0,
+     "y": 2
+    },
+    "specialUpgrades": [],
+    "customData": {}
+   },
+   {
+    "instanceId": "loading_bar-e",
+    "widgetId": "loading_bar",
+    "level": 20,
+    "mark": 3,
+    "position": {
+     "x": 1,
+     "y": 2
+    },
+    "specialUpgrades": [],
+    "customData": {}
+   }
+  ],
+  "riftWidgets": [],
+  "upgrades": {
+   "gridRows": 7,
+   "doctrineLevels": {
+    "workshop": {
+     "level": 50
+    },
+    "synergy": {
+     "level": 40
+    },
+    "attunement": {
+     "level": 20
+    },
+    "flow": {
+     "level": 0
+    }
+   },
+   "purchasedGlobals": [
+    "warp_coins",
+    "warp_tincture"
+   ],
+   "jewelAttachedTo": null,
+   "autoCursorOwned": false,
+   "dormantCovenants": [],
+   "ownedAgitators": []
+  },
+  "settings": {
+   "colorPalette": "mako",
+   "darkMode": false,
+   "globalInputEnabled": true,
+   "weatherUnit": "C"
+  },
+  "ascension": {
+   "version": 1,
+   "recoveries": [
+    "root",
+    "warp_echo"
+   ],
+   "salvageLevels": {
+    "warp_echo": 1,
+    "skilled_hands": 1
+   }
+  },
+  "historyDaily": [
+   {
+    "timestamp": 1699956800000,
+    "widgets": 1e+21,
+    "wps": 1e+20,
+    "wpsPassive": 7e+19,
+    "wpsActive": 3e+19
+   },
+   {
+    "timestamp": 1699960400000,
+    "widgets": 1.1000000000000001e+21,
+    "wps": 1.1200000000000002e+20,
+    "wpsPassive": 7.7e+19,
+    "wpsActive": 3.4499999999999996e+19
+   },
+   {
+    "timestamp": 1699964000000,
+    "widgets": 1.2e+21,
+    "wps": 1.24e+20,
+    "wpsPassive": 8.4e+19,
+    "wpsActive": 3.9e+19
+   },
+   {
+    "timestamp": 1699967600000,
+    "widgets": 1.3e+21,
+    "wps": 1.3599999999999998e+20,
+    "wpsPassive": 9.1e+19,
+    "wpsActive": 4.35e+19
+   },
+   {
+    "timestamp": 1699971200000,
+    "widgets": 1.4e+21,
+    "wps": 1.48e+20,
+    "wpsPassive": 9.8e+19,
+    "wpsActive": 4.8e+19
+   },
+   {
+    "timestamp": 1699974800000,
+    "widgets": 1.5e+21,
+    "wps": 1.6e+20,
+    "wpsPassive": 1.05e+20,
+    "wpsActive": 5.25e+19
+   },
+   {
+    "timestamp": 1699978400000,
+    "widgets": 1.6e+21,
+    "wps": 1.72e+20,
+    "wpsPassive": 1.12e+20,
+    "wpsActive": 5.7e+19
+   },
+   {
+    "timestamp": 1699982000000,
+    "widgets": 1.7000000000000003e+21,
+    "wps": 1.84e+20,
+    "wpsPassive": 1.1900000000000002e+20,
+    "wpsActive": 6.149999999999999e+19
+   },
+   {
+    "timestamp": 1699985600000,
+    "widgets": 1.8e+21,
+    "wps": 1.96e+20,
+    "wpsPassive": 1.26e+20,
+    "wpsActive": 6.600000000000001e+19
+   },
+   {
+    "timestamp": 1699989200000,
+    "widgets": 1.9e+21,
+    "wps": 2.08e+20,
+    "wpsPassive": 1.33e+20,
+    "wpsActive": 7.049999999999999e+19
+   },
+   {
+    "timestamp": 1699992800000,
+    "widgets": 2e+21,
+    "wps": 2.2000000000000003e+20,
+    "wpsPassive": 1.4e+20,
+    "wpsActive": 7.5e+19
+   },
+   {
+    "timestamp": 1699996400000,
+    "widgets": 2.1e+21,
+    "wps": 2.32e+20,
+    "wpsPassive": 1.47e+20,
+    "wpsActive": 7.95e+19
+   }
+  ],
+  "historyLongTerm": [
+   {
+    "date": "2026-11-20",
+    "avgWps": 1e+20,
+    "peakWps": 2e+20,
+    "totalEarned": 8e+24,
+    "itemsBought": 10,
+    "activeMs": 28800000.0,
+    "avgPassiveWps": 7e+19,
+    "avgActiveWps": 3e+19,
+    "avgWpsByWidget": {
+     "clock": 4e+19,
+     "water": 2e+19,
+     "clipboard": 1.5e+19,
+     "nut_cutter": 1.2e+19,
+     "loading_bar": 8e+18
+    }
+   },
+   {
+    "date": "2026-11-21",
+    "avgWps": 1.2e+20,
+    "peakWps": 2.4e+20,
+    "totalEarned": 1.04e+25,
+    "itemsBought": 13,
+    "activeMs": 30600000.000000004,
+    "avgPassiveWps": 8.4e+19,
+    "avgActiveWps": 3.6e+19,
+    "avgWpsByWidget": {
+     "clock": 4.8e+19,
+     "water": 2.4e+19,
+     "clipboard": 1.8e+19,
+     "nut_cutter": 1.44e+19,
+     "loading_bar": 9.6e+18
+    }
+   },
+   {
+    "date": "2026-11-22",
+    "avgWps": 1.3999999999999998e+20,
+    "peakWps": 2.7999999999999997e+20,
+    "totalEarned": 1.2800000000000001e+25,
+    "itemsBought": 16,
+    "activeMs": 32400000.0,
+    "avgPassiveWps": 9.8e+19,
+    "avgActiveWps": 4.2e+19,
+    "avgWpsByWidget": {
+     "clock": 5.6e+19,
+     "water": 2.8e+19,
+     "clipboard": 2.1e+19,
+     "nut_cutter": 1.6799999999999998e+19,
+     "loading_bar": 1.12e+19
+    }
+   },
+   {
+    "date": "2026-11-23",
+    "avgWps": 1.6e+20,
+    "peakWps": 3.2e+20,
+    "totalEarned": 1.5199999999999998e+25,
+    "itemsBought": 19,
+    "activeMs": 34200000.0,
+    "avgPassiveWps": 1.12e+20,
+    "avgActiveWps": 4.8e+19,
+    "avgWpsByWidget": {
+     "clock": 6.4e+19,
+     "water": 3.2e+19,
+     "clipboard": 2.4e+19,
+     "nut_cutter": 1.92e+19,
+     "loading_bar": 1.28e+19
+    }
+   },
+   {
+    "date": "2026-11-24",
+    "avgWps": 1.8e+20,
+    "peakWps": 3.6e+20,
+    "totalEarned": 1.76e+25,
+    "itemsBought": 22,
+    "activeMs": 36000000.0,
+    "avgPassiveWps": 1.26e+20,
+    "avgActiveWps": 5.4e+19,
+    "avgWpsByWidget": {
+     "clock": 7.2e+19,
+     "water": 3.6e+19,
+     "clipboard": 2.7e+19,
+     "nut_cutter": 2.16e+19,
+     "loading_bar": 1.44e+19
+    }
+   },
+   {
+    "date": "2026-11-25",
+    "avgWps": 2e+20,
+    "peakWps": 4e+20,
+    "totalEarned": 1.9999999999999998e+25,
+    "itemsBought": 25,
+    "activeMs": 37800000.0,
+    "avgPassiveWps": 1.4e+20,
+    "avgActiveWps": 6e+19,
+    "avgWpsByWidget": {
+     "clock": 8e+19,
+     "water": 4e+19,
+     "clipboard": 3e+19,
+     "nut_cutter": 2.4e+19,
+     "loading_bar": 1.6e+19
+    }
+   }
+  ],
+  "statsIncome": {
+   "byWidget": {
+    "clock": {
+     "mantissa": 4.0,
+     "exponent": 19
+    },
+    "water": {
+     "mantissa": 2.0,
+     "exponent": 19
+    },
+    "clipboard": {
+     "mantissa": 1.5,
+     "exponent": 19
+    },
+    "nut_cutter": {
+     "mantissa": 1.2,
+     "exponent": 19
+    },
+    "loading_bar": {
+     "mantissa": 0.8,
+     "exponent": 19
+    }
+   },
+   "passive": {
+    "mantissa": 7.0,
+    "exponent": 19
+   },
+   "active": {
+    "mantissa": 3.0,
+    "exponent": 19
+   }
+  },
+  "statsWidgetStats": {
+   "clock": {
+    "minuteAlignments": 120,
+    "hourAlignments": 4,
+    "overwinds": 3
+   },
+   "water": {
+    "pellets": 40,
+    "treatsEaten": 12,
+    "dives": 5
+   },
+   "clipboard": {
+    "pagesPrinted": 60,
+    "faxesSent": 20,
+    "jobsFinished": 8
+   },
+   "nut_cutter": {
+    "platesCut": 900,
+    "feedHits": 80,
+    "heatGauges": 30
+   },
+   "loading_bar": {
+    "loadsFinished": 25,
+    "loadsFailed": 3,
+    "stalls": 55
+   },
+   "desk": {
+    "longestSessionMs": 7200000.0,
+    "hour:20": 3600000.0,
+    "hour:21": 2400000.0
+   },
+   "warp": {
+    "obolsGained": 40,
+    "obolsCaught": 22,
+    "sky:veiled": 30,
+    "sky:seeping": 10
+   }
+  },
+  "statsLifetimeWidgetStats": {
+   "clock": {
+    "minuteAlignments": 600,
+    "hourAlignments": 20,
+    "overwinds": 15
+   },
+   "nut_cutter": {
+    "platesCut": 4500,
+    "feedHits": 400
+   },
+   "clipboard": {
+    "pagesPrinted": 300,
+    "faxesSent": 100
+   },
+   "water": {
+    "pellets": 200,
+    "dives": 25
+   },
+   "loading_bar": {
+    "loadsFinished": 120
+   }
+  },
+  "statsSlotTenure": {},
+  "statsPlaytimeMs": 7200000.0,
+  "statsLifetimeProduced": {
+   "mantissa": 6.0,
+   "exponent": 23
+  },
+  "statsPeakWps": 3e+20,
+  "statsSpending": {
+   "total": 1e+22,
+   "widgetsBought": 5,
+   "upgradesBought": 3
+  },
+  "cursorSweepPx": 4000000.0,
+  "savedTotalWpS": 1.2e+20,
+  "savedSteadyWpS": 7e+19,
+  "achievements": {
+   "unlocked": [],
+   "progress": {}
+  },
+  "notes": {},
+  "coupons": {},
+  "seenShopItems": [],
+  "worksTutorial": {},
+  "verbLog": {},
+  "manualDiscoveries": {},
+  "songWear": {},
+  "chamberTreat": {
+   "pending": null,
+   "queued": []
+  },
+  "warpSeed": {
+   "tainted": {},
+   "carried": 0,
+   "deposited": 0
+  }
+ }
+}

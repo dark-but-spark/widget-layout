@@ -114,9 +114,13 @@ def _params(args, board) -> model.Params:
     obs, _src = _observed(args)
     if getattr(args, "calibrate", False) or getattr(args, "obs", None) or not args.kappa:
         if obs:
-            # kappa 与「相位间隔」互相影响：交替拟合 3 轮再收敛
-            for _ in range(3):
-                p = model.calibrate(board, obs, p)   # 带上 flags 等已有参数
+            # 默认：闭式归因（存档里就有占比，不必迭代拟合）
+            # --fit 时才用旧的迭代 IPF
+            for _ in range(3):     # 归因 / kappa 与相位间隔交替收敛
+                if getattr(args, "ipf", False):
+                    p = model.calibrate(board, obs, p)
+                else:
+                    p = model.attribute_kappa(board, obs, p)
                 if obs.get("warp_augur", 0) > 0:
                     p.epoch_seconds = model.calibrate_epoch(board, p, obs["warp_augur"])
     # 把绝对量级对齐到存档里最近一次采样的 WpS
@@ -1408,6 +1412,8 @@ def main(argv=None) -> int:
         sp.add_argument("--no-pocket", action="store_true")
         sp.add_argument("--kappa", help="kappa json 路径")
         sp.add_argument("--calibrate", action="store_true", help="用内建观察值现场校准")
+        sp.add_argument("--ipf", action="store_true",
+                        help="用迭代拟合(IPF)算 kappa；默认是闭式归因")
         sp.add_argument("--obs", help='观察占比，如 "nut_cutter=.30,water=.22,char_crusher=.12"')
         sp.add_argument("--obs-source", default="daily", choices=["daily", "income"],
                         help="从存档取占比的口径：income=累计收入 / daily=日线")
