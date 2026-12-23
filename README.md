@@ -25,6 +25,15 @@ Widget Idle 棋盘布局的**模拟 + 优化**小工具：读存档 → 用游�
 > `newver.py` 是对游戏公式的 **Python 翻译**（项目内不携带游戏源码片段）；
 > 公式出处标注在新版 `docs/` 里，数值断言见 `tests/test_newver.py`。
 
+### 打包 / 发布（Windows exe）
+
+- 版本号单一来源：`wlayout/__init__.py` 的 `__version__`（**= 游戏版本号 3.13.37**），`pyproject.toml` 动态读取它。
+- GitHub Action：`.github/workflows/release.yml`（`Release (Windows exe)`）
+  - push tag `v*`（tag 必须等于 `v<__version__>`） 或 Actions 页面手动 Run workflow
+  - `windows-latest` + PyInstaller `--onefile` → `widget-layout-<游戏版本>.exe`
+  - 冒烟（`--version` / `sim` / `newsolve` / `echo`）→ artifact + GitHub Release
+- 本地打包：`pyinstaller --onefile --name widget-layout-3.13.37 --add-data "data;data" --add-data "assets/tiles;assets/tiles" wlayout/__main__.py`
+
 ## 快速开始
 
 ```bash

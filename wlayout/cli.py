@@ -16,7 +16,7 @@ import os
 import sys
 import time
 
-from . import (active as active_mod, ascension as asc_mod, defs, history as hist_mod,
+from . import (__version__, active as active_mod, ascension as asc_mod, defs, history as hist_mod,
                interaction as it_mod,
                flags as flags_mod, model, newver, optimizer, participation as part_mod,
                render, save, segments as seg_mod,
@@ -1475,6 +1475,8 @@ def main(argv=None) -> int:
     except Exception:
         pass
     ap = argparse.ArgumentParser(prog="wlayout")
+    ap.add_argument("--version", action="version",
+                    version=f"wlayout {__version__} (Widget Idle {__version__})")
     sub = ap.add_subparsers(dest="cmd", required=True)
 
     def common(sp):
