@@ -2,9 +2,28 @@
 
 Widget Idle 棋盘布局的**模拟 + 优化**小工具：读存档 → 用游戏自己的公式算产出 → 搜索更好的摆法 → 出图。
 
-- 模型不是拍脑袋的参数表：基础产出、组件尺寸、升级倍率、Mark 倍率、教义、相邻判定**全部从游戏源码提取**（旧版 3.13.37 的明文 `game.js`，见 `tools/extract_defs.py`）。
+- 模型不是拍脑袋的参数表：基础产出、组件尺寸、升级倍率、Mark 倍率、教义、相邻判定**全部按游戏源码的公式翻译**（旧版 3.13.37 的明文 `game.js`，见 `tools/extract_defs.py`）。
 - 用你观察到的产出占比（冲压 29% / 水族箱 21% / 粉碎机 12% / 复印 11% / 时钟 9%）校准，**拟合误差 0.0pp**（`tests/` 里有断言）。
 - 优化器在**合法布局空间**内搜索（棋盘 4×7，14 台组件占 27 格），结果永远不重叠、不越界、不少放组件。
+
+## 支持的版本（口径）
+
+| 模块 / 命令 | 游戏版本 | 口径 |
+|---|---|---|
+| `wlayout/model.py`（`sim`/`opt`/`upgrade`/`strategy`/…） | **旧版 3.13.37**（明文 `game.js`） | 经典模型；交互三件套 mark=×1.1、kC 兜底产出、COUPLING/kappa 校准 |
+| `wlayout/newver.py`（`newsolve`/`echo`） | **新版 Dec-2025 构建**（新架构，`game_new.js`） | 新版公式的 Python 翻译：所有组件 mark=×100；滑杆巡航 / 滴水石粉碎机 才有「自身产出」；协同接收 `rate=协系数·linkStrength·rate_scale`；券→余响（Echoes） |
+
+新版要点（详见 `wlayout/newver.py` 头部）：
+- mark 倍率 = `100^(mark-1)`；协同系数 `maxFraction·lv/(lv+half)·1.1^(mark-1)`，含 `dino .06/40`；
+  调谐倍率 `min(50, 1+0.02·L)`、linkStrength `1+0.05·⌊L/3⌋`。
+- 滑杆巡航基准 = `75 × {4/9/16}`（普通/two_stroke/内燃）× `min(2, slingshotCvt)`；
+  粉碎机滴水石基准 = `0.4·(被时间驱动?2:1)·10·2.8`。
+- 冲压机每次切割协同 = `(Σ邻居 final)·linkStrength·fp(nut_cutter, lv, mk)`。
+- 余响：`echo_base(pct)` 分段线性（≤40）/ 对数（>40）/ 100→1500；premium ×1.5；Piecework 固定 35；
+  scrap 5、obol 8、灰域抽一次 60；Piecework 喂给目标券的阈值 basic 54% / premium 38%。
+
+> `newver.py` 是对游戏公式的 **Python 翻译**（项目内不携带游戏源码片段）；
+> 公式出处标注在新版 `docs/` 里，数值断言见 `tests/test_newver.py`。
 
 ## 快速开始
 

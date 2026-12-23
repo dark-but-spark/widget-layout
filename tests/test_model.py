@@ -308,6 +308,7 @@ class TestTilePrep(unittest.TestCase):
             self.assertEqual(a.getpixel((2, 2)), 0, "角落背景应变成透明")
             self.assertEqual(a.getpixel((out.width // 2, out.height // 2)), 255, "主体应不透明")
 
+    @requires_render
     def test_sprite_rendered_with_alpha(self):
         """贴图是 RGBA 时渲染不能出黑底"""
         import numpy as np
@@ -402,7 +403,7 @@ class TestHistory(unittest.TestCase):
     def test_latest_wps_matches_reported_range(self):
         v = self.h.latest_wps()
         self.assertGreater(v, 1e39)
-        self.assertLess(v, 1e60)   # 转生后量级会一路涨
+        self.assertLess(v, 1e130)   # 转生/冲刺后量级会一路涨
 
     def test_per_widget_stats_present(self):
         self.assertIn("nut_cutter", self.h.widget_stats)

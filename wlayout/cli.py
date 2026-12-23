@@ -18,7 +18,7 @@ import time
 
 from . import (active as active_mod, ascension as asc_mod, defs, history as hist_mod,
                interaction as it_mod,
-               flags as flags_mod, model, optimizer, participation as part_mod,
+               flags as flags_mod, model, newver, optimizer, participation as part_mod,
                render, save, segments as seg_mod,
                upgrades, usage as usage_mod, variants as var_mod, watch as watch_mod)
 
@@ -1424,6 +1424,51 @@ def render_ascii(board) -> str:
     return "\n".join(lines)
 
 
+def cmd_newsolve(args) -> int:
+    """新版公式：各组件自身/协同/合计 & 冲压机协同分解"""
+    board = save.load_board(args.save, include_pocket=not args.no_pocket)
+    st = save.load_state(args.save)
+    sol = newver.solve(board, st)
+    det = sol["details"]
+    print(f"新版公式：总 {sol['total']:.4g}（相对量；全局乘数已归一）")
+    print(f"linkStrength={sol['link_strength']:.2f}  diagonal={sol['diagonal']}  "
+          f"attunement×={sol['attunement_mult']:.2f}")
+    print(f"\n{'组件':<16}{'own':>11}{'rate':>8}{'bonus':>11}{'final':>11}{'占比':>8}")
+    tot = sol["total"] or 1.0
+    for iid, d in sorted(det.items(), key=lambda kv: -kv[1]["final"]):
+        print(f"{d['kind']:<16}{d['own']:11.3e}{d['rate']:8.2f}{d['bonus']:11.3e}"
+              f"{d['final']:11.3e}{d['final'] / tot * 100:7.1f}%")
+    cs = newver.cut_synergy(board, st)
+    for iid, r in cs.items():
+        print(f"\n冲压机每次切割的协同 = {r['per_cut_bonus']:.4e}（Σ邻居final={r['sum']:.3e}）")
+        for k, v in sorted(r["parts"], key=lambda kv: -kv[1]):
+            print(f"   {k:<16}{v:11.3e}  {r['share'][k] * 100:5.1f}%")
+    return 0
+
+
+def cmd_echo(args) -> int:
+    """券 → 余响（Echoes）计算 + 合并建议"""
+    st = save.load_state(args.save)
+    c = st.get("coupons") or {}
+    book = c.get("book") or []
+    scraps = int(c.get("scraps") or 0)
+    tot = 0
+    print(f"券册 {len(book)} 张，scraps={scraps}")
+    print(f"{'type':<9}{'pct':>5}  {'site':<11}{'余响':>6}  备注")
+    for x in sorted(book, key=lambda y: -(y.get("pct") or 0)):
+        v = newver.coupon_echo(x)
+        tot += v
+        note = "Piecework(5 scraps 合成；→ +3~12% 或 99→100%)" if x.get("siteId") == "splice" else ""
+        if x.get("forItem") or x.get("siteId") == "promo":
+            note = "不可投灰域"
+        print(f"{str(x.get('type')):<9}{x.get('pct', 0):>5}  {str(x.get('siteId')):<11}{v:>6}  {note}")
+    print(f"合计直接投灰域 = {tot} 余响（≈ {tot / newver.ECHO_DRAW_COST:.1f} 抽）；"
+          f"scraps 投掉 +{scraps * newver.ECHO_SCRAP}")
+    print("Piecework 阈值：basic ≥ %d%%、premium ≥ %d%%（低于它就直接投 35）" %
+          (newver.PIECEWORK_THRESHOLD["basic"], newver.PIECEWORK_THRESHOLD["premium"]))
+    return 0
+
+
 def main(argv=None) -> int:
     try:
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -1778,6 +1823,14 @@ def main(argv=None) -> int:
     o.add_argument("--render", help="最优布局的 PNG 输出路径")
     o.add_argument("--json")
     o.set_defaults(func=cmd_opt)
+
+    ns = sub.add_parser("newsolve", help="新版公式：各组件自身/协同/合计 + 冲压机协同分解")
+    common(ns)
+    ns.set_defaults(func=cmd_newsolve)
+
+    ec = sub.add_parser("echo", help="优惠券投入灰域的余响(Echoes)计算 + 合成建议")
+    ec.add_argument("--save")
+    ec.set_defaults(func=cmd_echo)
 
     args = ap.parse_args(argv)
     return args.func(args)
